@@ -36,11 +36,7 @@ yelpzip-gnn/
 │   ├── 00_data_pipeline.ipynb   # 공통 파이프라인 (전처리/샘플링/split/인덱싱)
 │   │
 │   └── experiments/             # 팀원별 개별 실험용 노트북 (충돌 방지)
-│       ├── exp_GCN_RUR.ipynb
-│       ├── exp_GraphSAGE_RUR_TextSim.ipynb
-│       ├── exp_GAT_RUR_UserBurst.ipynb
-│       └── exp_GraphSAGE_fullEdge.ipynb
-│
+│       
 ├── src/                         # 공통 파이썬 모듈 (노트북에서 import하여 사용)
 │   ├── graph_builder.py         # edge 생성 함수들
 │   ├── models.py                # GCN, GraphSAGE, GAT 클래스 정의
