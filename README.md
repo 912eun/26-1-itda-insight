@@ -23,20 +23,40 @@
 
 ## 📂 디렉터리 구조 (Directory Structure)
 
-본 프로젝트는 재현성과 기능별 모듈화를 최우선으로 설계되었습니다. 상세한 폴더 관리 방법은 [`docs/directory_guide.md`](docs/directory_guide.md)를 참고하세요.
+본 프로젝트는 재현성과 팀 협업(Git 충돌 방지)을 최우선으로 설계되었습니다.
 
 ```text
-repo-root/
-├── app/               # 본선용 대시보드 (Streamlit)
-├── configs/           # 데이터, 모델, 학습 파라미터(YAML)
-├── data/              # 데이터셋 및 전처리/매핑 결과 (Git 제외)
-├── docs/              # 산출물, 기획 문서, 회의록 및 가이드라인
-├── models/            # 학습된 모델 체크포인트 (Git 제외)
-├── outputs/           # 시각화 이미지, 테이블, 결과 리포트
-├── scripts/           # 실행 스크립트 (전처리, 학습, 평가)
-├── src/gnn_abuse/     # 파이프라인 핵심 모듈 (데이터, 엣지, 모델 로직) [안에 있는 게 똑같은데 뭐가 다르냐? src에는 진짜 최소 기능 코드만 넣음, 밖의 폴더(script, model)에서는 src 안의 코드를 불러와서 쓴다]
-└── test/              # Data Leakage 방지 및 무결성 테스트 코드
+yelpzip-gnn/
+│
+├── data/                        # 원본 및 가공 데이터 (Git 제외: 용량 제한)
+│                                # ※ README 아래의 데이터 다운로드 방법 참고
+├── outputs/                     # 모델 가중치, 지표, 시각화 그림 (Git 제외)
+│
+├── notebooks/
+│   ├── 00_data_pipeline.ipynb   # 공통 파이프라인 (전처리/샘플링/split/인덱싱)
+│   │
+│   └── experiments/             # 팀원별 개별 실험용 노트북 (충돌 방지)
+│       ├── exp_GCN_RUR.ipynb
+│       ├── exp_GraphSAGE_RUR_TextSim.ipynb
+│       ├── exp_GAT_RUR_UserBurst.ipynb
+│       └── exp_GraphSAGE_fullEdge.ipynb
+│
+├── src/                         # 공통 파이썬 모듈 (노트북에서 import하여 사용)
+│   ├── graph_builder.py         # edge 생성 함수들
+│   ├── models.py                # GCN, GraphSAGE, GAT 클래스 정의
+│   ├── train.py                 # 학습 루프 로직
+│   └── evaluate.py              # PR-AUC, Macro F1 계산 함수
 ```
+
+---
+
+## 💾 데이터 다운로드 및 준비
+
+본 레포지토리는 용량 문제로 원본 데이터를 포함하고 있지 않습니다. 아래 방법에 따라 데이터를 준비해 주세요.
+
+1. 대회 또는 Kaggle에서 제공하는 `yelpzip.csv` 원본 파일을 다운로드합니다.
+2. 프로젝트 루트의 `data/` 폴더 안에 다운로드한 파일을 위치시킵니다.
+3. `notebooks/00_data_pipeline.ipynb`를 실행하면 자동으로 `data/` 폴더 내에 전처리 및 분할된 데이터가 생성됩니다.
 
 ---
 
@@ -67,30 +87,25 @@ repo-root/
 
 ## 🚀 파이프라인 실행 흐름 (Workflow)
 
-프로젝트는 크게 4개의 스테이지로 진행됩니다.
+본 프로젝트는 예선 통과를 위한 **빠른 실험(Agile) 워크플로우**를 따릅니다.
+노트북에서 코드를 `.py`로 이관하는 상세 과정은 [`docs/workflow.md`](docs/workflow.md)를 참고하세요.
 
-### Stage 1: 데이터 준비 (`scripts/run_preprocess.py`)
-- 원본 YelpZip 데이터 로드 및 Label 변환
-- 서브그래프 샘플링 및 Train/Valid/Test 분할
-- 노드 Feature 생성 및 인덱싱
+### Stage 1: 공통 데이터 파이프라인 구축 (`notebooks/00_data_pipeline.ipynb`)
+- 원본 데이터 로드, 결측치 처리, Label 변환
+- 밀도 중심 서브그래프 샘플링 및 Train/Test 분할
+- 파이프라인 실행 완료 시 `data/` 폴더에 최종 산출물 고정 (이후 변경 금지)
 
-### Stage 2: Relation 설계 (`scripts/run_relation_build.py`)
-- 기본 Relation 구축 (R-U-R, R-T-R, R-S-R)
-- **Custom Relation** 생성 (텍스트 유사도, User Burst, 평점 편차 등)
-- 엣지 통계(Homophily 등) 점검 및 최종 확정
+### Stage 2: 개별 모델링 실험 (`notebooks/experiments/`)
+- 팀원별로 할당된 각자의 노트북 안에서 자유롭게 실험 진행
+- `src/graph_builder.py`에 공통 엣지 생성 로직을 추가하며 실험
+- GCN, GraphSAGE, GAT 등 다양한 구조와 파라미터 튜닝 시도
 
-### Stage 3: 모델링 및 평가 (`scripts/run_train.py` & `run_eval.py`)
-- PyTorch Geometric 기반의 GNN 모델(GCN, GAT, GraphSAGE) 학습
-- Validation Set을 이용한 하이퍼파라미터 튜닝
-- Test Set으로 최종 1회 평가 (PR-AUC, Macro F1)
-
-### Stage 4: 해석 및 시각화 (`app/`)
-- 발견된 의심 네트워크 시각화
-- 근거 텍스트 및 특징 정보 표시
-- Streamlit 기반의 인터랙티브 대시보드 구동
+### Stage 3: 코드 모듈화 및 본선 준비 (`src/` 이관)
+- 실험을 통해 검증된 최고 성능의 로직들을 `src/` 폴더 안의 파이썬 파일들(`models.py`, `train.py`, `evaluate.py` 등)로 정리
+- `docs/module_plan.md`의 설계도에 맞춰 코드를 옮기고 재사용성 확보
 
 ---
 
 ## 📝 진행 상황 및 이슈 트래킹
 
-팀 내 회의록, Custom Relation 설계 아이디어 및 구체적인 To-Do 리스트는 `docs/progress_and_todo.md`에서 지속적으로 업데이트 및 관리합니다.
+프로젝트 전반의 초기 세팅 및 데이터 탐색 기록은 `docs/implementation_logs/PR_01_initial_setup_and_eda.md`에서 확인하실 수 있습니다.

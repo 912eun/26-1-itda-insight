@@ -61,16 +61,9 @@ venv.bak/
 # macOS
 .DS_Store
 
-# Outputs
-outputs/figures/*
-outputs/tables/*
-outputs/reports/*
-!outputs/**/.gitkeep
-
-# Models
-models/checkpoints/*
-models/exported/*
-!models/**/.gitkeep
+# Outputs (Figures, tables, reports, models)
+outputs/*
+!outputs/.gitkeep
 
 # Logs
 logs/
