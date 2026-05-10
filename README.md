@@ -104,4 +104,4 @@
 
 ## 📝 진행 상황 및 이슈 트래킹
 
-프로젝트 전반의 초기 세팅 및 데이터 탐색 기록은 `docs/implementation_logs/PR_01_initial_setup_and_eda.md`에서 확인하실 수 있습니다.
+프로젝트 전반의 초기 세팅 및 데이터 탐색 기록은 `docs/implementation_logs`에서 확인하실 수 있습니다.
