@@ -42,6 +42,12 @@
 │   ├── models.py                # GCN, GraphSAGE, GAT 클래스 정의
 │   ├── train.py                 # 학습 루프 로직
 │   └── evaluate.py              # PR-AUC, Macro F1 계산 함수
+│
+└── docs/                        # 프로젝트 관련 문서 모음
+    ├── workflow.md              # 노트북(ipynb) 셀 → 파이썬 모듈(.py) 변환 가이드
+    ├── module_plan.md           # 코드 모듈화 설계도 및 매핑 규칙
+    ├── implementation_logs/     # 진행 상황 및 PR 로그 기록
+    └── guidelines/              # 원본 대회 가이드라인 및 참고 문서
 ```
 
 ---
