@@ -1,0 +1,77 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Data files (Exclude raw and processed data to avoid large commits)
+data/raw/*
+data/interim/*
+data/processed/*
+data/splits/*
+data/mappings/*
+!data/**/.gitkeep
+*.csv
+*.zip
+*.npz
+*.pkl
+*.pt
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.conda
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Outputs
+outputs/figures/*
+outputs/tables/*
+outputs/reports/*
+!outputs/**/.gitkeep
+
+# Models
+models/checkpoints/*
+models/exported/*
+!models/**/.gitkeep
+
+# Logs
+logs/
+*.log

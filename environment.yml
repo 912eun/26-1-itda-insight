@@ -1,0 +1,29 @@
+name: gnn_abuse_env
+channels:
+  - pytorch
+  - pyg
+  - conda-forge
+  - defaults
+dependencies:
+  # Python version constraint
+  - python>=3.9,<3.12
+  
+  # Core Data Science / EDA
+  - pandas
+  - numpy
+  - matplotlib
+  - scikit-learn
+  - jupyter
+  
+  # Deep Learning & GNN
+  - pytorch
+  - pyg  # PyTorch Geometric
+  - networkx
+  
+  # Web App / Dashboard
+  - streamlit
+  
+  # Utilities
+  - pyyaml
+  - tqdm
+  - python-dotenv
