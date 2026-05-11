@@ -1,0 +1,29 @@
+{
+  "strategy": "top_N_product_centered",
+  "top_N": 13,
+  "selected_prod_ids": [
+    3745,
+    4698,
+    3237,
+    3136,
+    1881,
+    3875,
+    2605,
+    3876,
+    828,
+    4223,
+    56,
+    127,
+    1941
+  ],
+  "node_count": 48608,
+  "fraud_ratio_pct": 11.3253,
+  "normal_count": 43103,
+  "fraud_count": 5505,
+  "date_range": [
+    "2004-10-20",
+    "2015-01-10"
+  ],
+  "random_state": 42,
+  "selection_rationale": "EDA에서 사기 리뷰가 극단 rating(1점·5점)에 집중됨을 확인. 조직적 식당 평점 조작 패턴이 주요 사기 유형임을 근거로 리뷰 수 상위 N개 식당 중심 샘플링 채택. N=13은 R-U-R 가능 edge 22,647개(N=12 대비 +14%), 노드 수 48,608개로 목표 상한(5만) 내 최대 확보."
+}
