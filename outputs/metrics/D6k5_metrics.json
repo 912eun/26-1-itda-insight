@@ -1,0 +1,28 @@
+{
+    "exp_id": "D6k5",
+    "exp_desc": "R-U-R + ProductAligned-CoReviewer(k≥5)",
+    "pr_auc": 0.8049,
+    "roc_auc": 0.9239,
+    "macro_f1": 0.8575,
+    "precision": 0.78,
+    "recall": 0.7466,
+    "opt_threshold": 0.74,
+    "best_epoch": 150,
+    "train_time_sec": 41.5,
+    "edge_count": 53182,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            4421,
+            202
+        ],
+        [
+            243,
+            716
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ]
+}
