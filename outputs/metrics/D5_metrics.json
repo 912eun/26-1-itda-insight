@@ -1,0 +1,28 @@
+{
+    "exp_id": "D5",
+    "exp_desc": "R-U-R + Co-reviewer(k≥4)",
+    "pr_auc": 0.7505,
+    "roc_auc": 0.8992,
+    "macro_f1": 0.8184,
+    "precision": 0.7992,
+    "recall": 0.61,
+    "opt_threshold": 0.73,
+    "best_epoch": 130,
+    "train_time_sec": 67.0,
+    "edge_count": 143934,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            4476,
+            147
+        ],
+        [
+            374,
+            585
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ]
+}
