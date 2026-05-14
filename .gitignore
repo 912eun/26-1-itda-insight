@@ -58,6 +58,7 @@ venv.bak/
 # Outputs (Figures, tables, reports, models)
 outputs/*
 !outputs/.gitkeep
+!outputs/metrics/
 !outputs/metrics/*.json
 
 # Logs
