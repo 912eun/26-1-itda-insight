@@ -1,0 +1,16 @@
+# 대용량 데이터 파일
+data/gemini_emb_coreview.npy
+data/subgraph_coreview.csv
+data/predictions.pkl
+data/subgraph.pkl
+data/neighbors.pkl
+
+# 모델 체크포인트
+outputs/models/
+
+# Python 캐시
+__pycache__/
+*.pyc
+*.pyo
+
+# 런타임 생성 파일 (action_queue_state.json은 초기 빈 파일로 git 포함)
