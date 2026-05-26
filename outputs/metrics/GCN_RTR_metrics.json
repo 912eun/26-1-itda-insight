@@ -1,0 +1,28 @@
+{
+    "exp_id": "GCN_RTR",
+    "exp_desc": "GCN | R-T-R only",
+    "pr_auc": 0.3157,
+    "roc_auc": 0.6998,
+    "macro_f1": 0.6145,
+    "precision": 0.3448,
+    "recall": 0.4077,
+    "opt_threshold": 0.63,
+    "best_epoch": 30,
+    "train_time_sec": 16.8,
+    "edge_count": 175456,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            3880,
+            743
+        ],
+        [
+            568,
+            391
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ]
+}

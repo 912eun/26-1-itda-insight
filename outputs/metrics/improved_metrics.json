@@ -1,0 +1,25 @@
+{
+  "model": "GraphSAGE_max",
+  "loss": "FocalLoss(gamma=2)",
+  "edge_combo": "RUR+Deviation",
+  "best_epoch": 61,
+  "training_time_s": 39.59407114982605,
+  "pr_auc": 0.31952636755003944,
+  "macro_f1": 0.6286064281514024,
+  "accuracy": 0.816358024691358,
+  "precision": 0.29959040374488005,
+  "recall": 0.46545454545454545,
+  "f1_fraud": 0.3645425418298327,
+  "roc_auc": 0.7826224425226747,
+  "optimal_threshold": 0.7500000000000002,
+  "confusion_matrix": [
+    [
+      7423,
+      1197
+    ],
+    [
+      588,
+      512
+    ]
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "exp_id": "ABL2_A",
+    "exp_desc": "Gemini only (3072d)",
+    "pr_auc": 0.8385,
+    "roc_auc": 0.9236,
+    "macro_f1": 0.8791,
+    "precision": 0.8292,
+    "recall": 0.7696,
+    "best_epoch": 170,
+    "train_time": 72.6,
+    "in_dim": 3072
+  },
+  {
+    "exp_id": "ABL2_B",
+    "exp_desc": "Gemini + meta (3078d)",
+    "pr_auc": 0.8416,
+    "roc_auc": 0.9351,
+    "macro_f1": 0.8871,
+    "precision": 0.8175,
+    "recall": 0.8081,
+    "best_epoch": 190,
+    "train_time": 74.4,
+    "in_dim": 3078
+  },
+  {
+    "exp_id": "ABL2_C",
+    "exp_desc": "Gemini + agg (3079d)",
+    "pr_auc": 0.8329,
+    "roc_auc": 0.9258,
+    "macro_f1": 0.8872,
+    "precision": 0.8436,
+    "recall": 0.7821,
+    "best_epoch": 190,
+    "train_time": 74.4,
+    "in_dim": 3079
+  },
+  {
+    "exp_id": "ABL2_D",
+    "exp_desc": "Gemini + meta + agg (3085d)",
+    "pr_auc": 0.8539,
+    "roc_auc": 0.9393,
+    "macro_f1": 0.886,
+    "precision": 0.8281,
+    "recall": 0.7935,
+    "best_epoch": 195,
+    "train_time": 77.6,
+    "in_dim": 3085
+  }
+]

@@ -1,0 +1,137 @@
+{
+    "split_info": {
+        "random_state": 42,
+        "total_nodes": 27907,
+        "train_size": 17860,
+        "val_size": 4465,
+        "test_size": 5582,
+        "train_ratio": 0.64,
+        "val_ratio": 0.16,
+        "test_ratio": 0.2,
+        "fraud_ratio_train": 0.1717,
+        "fraud_ratio_val": 0.1717,
+        "fraud_ratio_test": 0.1717,
+        "stratified": true
+    },
+    "experiments": [
+        {
+            "exp_id": "D0",
+            "exp_desc": "R-U-R only (Baseline)",
+            "pr_auc": 0.7976,
+            "roc_auc": 0.9212,
+            "macro_f1": 0.8625,
+            "precision": 0.8085,
+            "recall": 0.7351,
+            "opt_threshold": 0.57,
+            "best_epoch": 150,
+            "train_time_sec": 38.9,
+            "edge_count": 50602,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4456,
+                    167
+                ],
+                [
+                    254,
+                    705
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        },
+        {
+            "exp_id": "D1",
+            "exp_desc": "R-U-R + TextSim(≥0.85)",
+            "pr_auc": 0.5674,
+            "roc_auc": 0.8161,
+            "macro_f1": 0.7244,
+            "precision": 0.6433,
+            "recall": 0.4494,
+            "opt_threshold": 0.8,
+            "best_epoch": 145,
+            "train_time_sec": 525.7,
+            "edge_count": 1089796,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4384,
+                    239
+                ],
+                [
+                    528,
+                    431
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        },
+        {
+            "exp_id": "D2",
+            "exp_desc": "R-U-R + Burst(7d)",
+            "pr_auc": 0.5884,
+            "roc_auc": 0.8382,
+            "macro_f1": 0.7461,
+            "precision": 0.5799,
+            "recall": 0.5787,
+            "opt_threshold": 0.63,
+            "best_epoch": 115,
+            "train_time_sec": 76.1,
+            "edge_count": 140476,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4221,
+                    402
+                ],
+                [
+                    404,
+                    555
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        },
+        {
+            "exp_id": "D3",
+            "exp_desc": "R-U-R + Deviation(top20%)",
+            "pr_auc": 0.654,
+            "roc_auc": 0.8749,
+            "macro_f1": 0.769,
+            "precision": 0.6804,
+            "recall": 0.5527,
+            "opt_threshold": 0.77,
+            "best_epoch": 150,
+            "train_time_sec": 317.2,
+            "edge_count": 703556,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4374,
+                    249
+                ],
+                [
+                    429,
+                    530
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        }
+    ],
+    "D4_note": {
+        "exp_id": "D4",
+        "exp_desc": "4종 all",
+        "status": "ABORTED",
+        "reason": "TextSim 엣지 109만 개로 over-smoothing 및 메모리 스왑(Pageouts 423만회) 발생. 학습 수렴 불가 판단하여 중단.",
+        "edge_count_estimate": 1984474
+    }
+}

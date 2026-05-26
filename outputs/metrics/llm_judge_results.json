@@ -1,0 +1,1478 @@
+{
+  "gnn_only": {
+    "model": "GNN (D6k5)",
+    "macro_f1": 0.8575,
+    "precision": 0.78,
+    "recall": 0.7466,
+    "confusion_matrix": [
+      [
+        4421,
+        202
+      ],
+      [
+        243,
+        716
+      ]
+    ],
+    "pr_auc": 0.8049,
+    "roc_auc": 0.9239
+  },
+  "gnn_llm": {
+    "model": "GNN + LLM Judge",
+    "macro_f1": 0.857,
+    "precision": 0.7783,
+    "recall": 0.7466,
+    "confusion_matrix": [
+      [
+        4419,
+        204
+      ],
+      [
+        243,
+        716
+      ]
+    ]
+  },
+  "gray_zone": {
+    "n_samples": 159,
+    "accuracy": 0.7987,
+    "macro_f1": 0.4441,
+    "threshold": [
+      0.4,
+      0.6
+    ]
+  },
+  "samples": [
+    {
+      "rating": 4.0,
+      "text": "Ordered a small pizza with garlic spinach and calamata olives for delivery. They gave a delivery window of 40 minutes, but it arrived in 20.  The pizza was still hot, the crust crisp and thin and overall was quite delicious. Was surprised how large the \"small\" was.  Actually had some leftover. Pizza and soda $21. Yum.",
+      "true_label": 0,
+      "gnn_prob": 0.5704993009567261,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문한 메뉴(마늘 시금치와 칼라마타 올리브 피자), 배달 소요 시간(20분), 가격($21) 등 실제 경험이 매우 구체적으로 기재되어 있습니다. 평점과 긍정적인 리뷰 내용이 자연스럽게 일치하며 인위적인 홍보성 어투도 발견되지 않아 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I have to say- this place is our standard bearer for Italian (Lupa as well) - I am sure others out there have bigger better favorites- but for us, the decor, the service and the ambiance paired with the menu is really just a very nice place to go for an easy going stress free dinner. Wife who was a mac and cheese kinda girl (from a box) - became a a Cacio e Pepe fan. Impressive by any standard. As for me- all their pastas have been impeccable its hard to pick a favorite. As for the Seconds- really great simple presentations- half chicken, so boring sounding, but when prepared properly- nothing beats it on a lazy Sunday evening- with some rapini or roasted vegetables. Also had a memorable spring pig here.. a couple years back- and same deal- crisp skin, succulent meat- Overall- one of the truly great un-hyped restaurants in the City.",
+      "true_label": 0,
+      "gnn_prob": 0.49525153636932373,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 'Cacio e Pepe', 'half chicken' 등 구체적인 메뉴와 아내의 입맛 변화 같은 개인적인 경험이 상세히 포함되어 있습니다. 자연스러운 대화체와 4.0 평점이 잘 부합하여 실제 방문자의 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "You can go insane in here! OMG, from Philly cheesesteaks, to Louisiana style food to some scrumptious Amish sweets. Inexpensive and centrally located, this is a must to visit!",
+      "true_label": 0,
+      "gnn_prob": 0.5675358772277832,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "리뷰에 'Philly cheesesteaks', 'Amish sweets' 등 판매하는 음식의 종류가 구체적으로 명시되어 있으며, 가격과 위치에 대한 실질적인 평가가 포함되어 있습니다. 감정 표현이 자연스럽고 평점과 내용이 일치하여 실제 방문객의 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "What a great meal for restaurant week! 4 courses for 35. My partner and I thought the plates would be small (as usual for a tapas place), but we left absolutely stuffed! Highlights of the meal: Borscht Tartare - Tasted like passover to me (in a good way)! So delish, many of the flavors of passover in 1 single plate! Kisha Varnishkes - Amazing, but slightly salty, not TOO salty, but maybe they could have cut back. Gefilte Fish - Amazing flavor, and by far the best gefilte fish i've ever had. Shrimp Fried Rice - Loved the playfulness of this dish! Dry Aged lamb Minute Steak - Latke was perfect, like the flavors of the lamb, but it was served cold, which I didn't know if it was on purpose or not, but I didn't like it, and it felt like it wasn't on purpose. Sweet and Sour Meatballs - Highlight of the meal, fantastic sauce, amazing meat. All around fantastic! For dessert it was the Bacon and Egg cream - So creative, served like a parfait, so delicious and balanced. My dining partner got the sour cherry soup. Also really good. Loved the cherry sauce! The drinks were okay, My drink tasted good (The Abe Fisher Cocktail), but there wasn't anything on the drink menu that particularly excited me. Not sure why. Overall, fantastic meal and service.",
+      "true_label": 1,
+      "gnn_prob": 0.5672265291213989,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문한 메뉴 이름과 가격, 맛에 대한 구체적이고 생생한 묘사가 포함되어 있습니다. 특히 음식이 약간 짜거나 차가웠다는 등 솔직하고 입체적인 평가가 담겨 있어 실제 방문자의 자연스러운 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Have been there a few times. The food is a little pricey for what you order.  Nothing too special about it. Portions are a little small on some entrees, particularly the duck or quail dishes.  Like others have said, the schnitzel is one of the better portioned entrees. it is good, but it is a bit bland. The baked pretzels and gourmet mustard are awesome and a good complement to the imported  beers. Great beer variety.  You can drink out of a liter stein, das boot or do shots off of das shot ski.",
+      "true_label": 1,
+      "gnn_prob": 0.4074956476688385,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "오리, 메추라기, 슈니첼, 다스 부트 등 구체적인 메뉴와 식당만의 독특한 특징이 매우 상세하게 묘사되어 있습니다. 장점과 단점(비싼 가격, 적은 양 vs 훌륭한 맥주와 프레첼)이 균형 있게 작성되어 평점 3.0과 완벽히 일치하는 자연스러운 실제 방문 리뷰입니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "This place gets high marks for its interior design and atmosphere. It feels very modern and hip. As for the food itself, I wasn't too impressed. They weren't bad but I have had better. Sushi is good but not the best. Some of the Korean menu there are really pricey (bibimbap for $17?!). My wife and I both have very refined taste for both Korean and Japanese food (mainly sushi) and we were let down by this place because we read so many good reviews. But this place would be good for anyone who's not that discerning about sushi and who is willing to pay the premium for the atmosphere.",
+      "true_label": 0,
+      "gnn_prob": 0.5932450890541077,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 특정 메뉴와 가격('bibimbap for $17?!') 등 실제 방문 경험을 증명하는 구체적인 디테일이 포함되어 있습니다. 훌륭한 분위기와 다소 아쉬운 음식 맛에 대한 균형 잡힌 평가가 3.0점이라는 평점과 완벽히 일치하는 자연스러운 실제 고객의 리뷰입니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "I mean, this place is just mind-blowing. I love everything about this restaurant. If I myself could start a restaurant I think it would be similar to this place. The food, the scenery, everything! I love. First of all and most importantly, if you want to eat here, you NEED to make a reservation. And not like the day-of reservation but at least a couple days in advance. The place is small and a lot of people want to eat there so...you get the idea. Secondly, it's a tapas style restaurant so you're gonna be sharing everything. If you're like me and you want to try everything, this will work well for you. -Sheep's Milk Ricotta: doesn't sound that great but um, it is. It's pretty damn amazing. Just get it and you will understand. -Roasted Beet Salad -Grilled Mediterranean Octopus Salad -Parsnip Ravioli Everything was delicious, it's amazing how all the different ingredients just work so well together. It was also a very memorable dining experience. If you ever have the chance, definitely a must try!",
+      "true_label": 0,
+      "gnn_prob": 0.4492376744747162,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "예약 팁, 타파스 스타일 등 식당의 구체적인 특징과 실제 주문한 메뉴(Sheep's Milk Ricotta 등)에 대한 생생한 감상이 포함되어 있습니다. 인위적인 홍보나 복붙형 문체가 아닌, 실제 방문자의 자연스러운 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Yummy in my tummy.. So many sauces to choose, where do I start?? The fries are delicious. When I walked in I was like mmm... dive joint uh?? But I had to try it once. No matter what season it is, after you walk out of this joint.  Try sniffing yourself.lols you smell the greasy oil smell on you. yuk...... but it was worth it for the tasty fries with special dipping sauce.",
+      "true_label": 0,
+      "gnn_prob": 0.5955896973609924,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "매장의 허름한 첫인상과 옷에 배는 기름 냄새 등 실제 방문자만 알 수 있는 구체적인 단점을 언급하면서도 맛에 만족해 4점을 부여한 점이 매우 자연스럽습니다. 인위적인 홍보나 복붙형 문체가 아닌, 진정성 있는 실제 고객의 생생한 경험담으로 판단됩니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "I've been here a few times in the past for happy hours, but most recently for a mid-week lunch. I've never had any particularly strong opinions about this place and my recent visit confirms those feelings-- it's a decent spot to eat and drink and serves its purpose, but is overall a little underwhelming and not one of my first picks for any occasion. The service is fine, waitstaff seemed to be a little confused over who was taking our table but it was not a big deal. I missed the specials board since it's only viewable to a few tables in the downstairs restaurant part and would have loved to have heard them from our server, since I noticed a dish I would have been interested in after I had already placed my order. A little disappointing, but not a dealbreaker by any means. I ordered the grilled shrimp salad and my friend got the pulled pork sandwich. The salad was pretty good.. shrimp were grilled nicely and I enjoyed the dressing. Nothing amazing but lived up to my expectations. The portion was okay, it could have been a tad larger for an entree salad. I didn't try the pulled pork sandwich but the fries were good. You can't go wrong with a casual meal or drink here, but you can definitely get a better experience at many other places in the city!",
+      "true_label": 0,
+      "gnn_prob": 0.522587776184082,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰 내용이 3.0이라는 중간 평점과 완벽하게 일치하는 중립적이고 균형 잡힌 시각을 보여줍니다. 특히 종업원들의 서빙 혼선이나 1층 특정 테이블에서만 보이는 추천 메뉴판(specials board) 등 실제 방문자만 알 수 있는 구체적인 정황이 매우 자연스럽게 묘사되어 있습니다."
+    },
+    {
+      "rating": 1.0,
+      "text": "Ok, so I have been to both locations of Totto Ramen over 5 times and think that I can give it a fair and final review.  I am Japanese so I know my ramen.  First off, I'm already a bit ticked off that I have to spend close to $20 incl tip/taxes to get any ramen in NY where I would never pay more than 8$ for a bowl of ramen in Japan but this being NY, I'm appreciative that ramen craze has hit town and I can get any ramen at all.  I haven't tried all the places yet but this place is hands down the worst place for ramen and it just boggles my mind that it is still so popular. The stock is so oily and sludgy and salty. The ramen noodles are nothing special and they are very skimpy w condiments. Things that would normally come free in Japan are additional cost here. I usually only go because I need to get a quick ramen fix forgetting past experience and always walk away regretting having eaten there.  However, the last meal was so bad that it is now imprinted deeply in my memory.  I feel sick just remembering the meal writing about it. Oily sludgy salty = heartburn.",
+      "true_label": 1,
+      "gnn_prob": 0.5905775427818298,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰어가 여러 번 방문한 경험과 가격, 국물의 상태(기름지고 짠맛), 고명 등 구체적인 불만 사항을 매우 상세하고 자연스럽게 서술하고 있습니다. 평점 1점과 비판적인 리뷰 내용이 정확히 일치하며, 인위적이거나 모호한 어뷰징의 특징이 발견되지 않습니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Yes yes yes! I have been craving poutine recently and decided to find out the best spot to get my fix nearby. This is it! The large portion of poutine is smaller than the other portions of fries here but totally worth it. Any Canadians out there? You've found your home comfort food here! Another worthy mention is the Irish curry sauce - I just moved from Ireland and now I don't need to go back, this is EXACTLY like home!!! Yay :) I will trek any amount of time or miles to come here, you should too.",
+      "true_label": 0,
+      "gnn_prob": 0.5039319396018982,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "푸틴의 양 비교와 아일랜드 카레 소스 등 특정 메뉴에 대한 구체적인 경험과 개인적 배경이 자연스럽게 녹아 있습니다. 열정적인 어투이긴 하나, 복붙형 홍보가 아닌 실제 고객의 진정성 있는 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Been going to North Third for 5 years now. I still think their burgers are ridiculously good and the atmosphere is chill. Now that I have a 5 month old, we still go because it's kid-friendly in the sense that if she screamed we wouldn't be asked to leave. That hasn't happened, but you never know. There isn't a kid's menu, but certain options are definitely kid friendly (mac and cheese, french fries, etc.) The food is consistently tasty and well made. I personally love their fries and the chili mayo that comes with them. Wings are to die for. Great beer selection and the cocktails are so delicious. Staff are always attentive and friendly. And their specials are fun and change often (which I like because why are specials \"special\" if they never change?)",
+      "true_label": 0,
+      "gnn_prob": 0.5307787656784058,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "5년의 방문 기간과 5개월 된 아이를 동반한 개인적인 경험이 매우 구체적이고 자연스럽게 서술되어 있습니다. 칠리 마요, 감자튀김 등 특정 메뉴에 대한 상세한 묘사와 식당 분위기에 대한 솔직한 평가가 포함되어 있어 실제 고객의 정상적인 리뷰로 확신합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "The food is good, but the place is dated! They definitely some renovating! I felt like I was stuck in the 80's!",
+      "true_label": 0,
+      "gnn_prob": 0.49252867698669434,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "음식은 맛있으나 인테리어가 낡았다는 구체적인 방문 경험이 자연스럽게 서술되어 있습니다. 리뷰 내용의 장단점 균형이 3.0이라는 중간 평점과 정확히 일치하여 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Very good cheesesteaks made fresh to order and 100% delicious. Cash only and expect to wait in a small line. We want there and to the place across the street, and Pats won. You will need extra napkins of course, and the seating is only outdoors. Some may say there are better places and maybe so, but I have not found it. We love Pats and we will be returning soon.",
+      "true_label": 0,
+      "gnn_prob": 0.43419209122657776,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '현금 결제만 가능', '야외 좌석', '길 건너편 가게와의 비교(Pats)' 등 실제 방문하지 않고는 알기 어려운 구체적인 경험이 자연스럽게 담겨 있습니다. 평점(4.0)과 긍정적이면서도 현실적인 리뷰 내용이 잘 부합하므로 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Standard Tap is in Northern Liberties located right mex to North Bowl. I've been here a couple of times and it's not a bad place. It's not really a dive bar but has a little bit of a dive bar feel. It's pretty dark in there and not really a good place to go on weekend nights as the atmosphere just wants to put me to sleep. It is decent during the early evenings though and I come for their beer selection as they have some new and rare craft beers on tap. Right now they have a great summer draft beer selection on tap as I got a Dogfish head peche. Dinner here will cost you on average $15 or more. I had the pork chop sandwich which was very flavorful but they left the bone in for more flavor and this made me self conscious about taking a big bite and breaking my teeth it. A very filling sandwich that was very good, Standard Tap also had thinner fries that went great with the sandwich. I would definitely recommend trying this sandwich as it is something different.Standard Tap is an okay place and I would only go based on what beers they have on tap at the time.",
+      "true_label": 0,
+      "gnn_prob": 0.5074477195739746,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 위치, 분위기, 주문한 특정 메뉴(Dogfish head peche, 뼈가 있는 포크찹 샌드위치) 등 실제 방문하지 않고는 알기 어려운 구체적인 경험이 매우 자연스럽게 서술되어 있습니다. 평점 4.0과 전반적으로 긍정적이면서도 솔직한 평가가 잘 부합하여 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Memphis Taproom, you're alright.  I like the restaurants that are run by these guys.  They also have Local 44, Strangelove's, and Resurrection.  No nonsense approach.  Great staff that are either high as a kite or just the friendliest people around.  The owner is a bit of a loud mouth, but grows on you by the third or fourth time.  I don't think he knows he is loud or maybe he just doesn't care, but he means well and that has to count for something.   Beer list is out of hand and changes almost weekly.  Pours are right on and priced to move.  Food is mostly good, but can suffer a tad when they get very busy, which is inevitable.  It would be easy to call this a diamond in the rough, but it would be a serious beer bar wherever it was.  Stop by on a Thursday afternoon and watch the whole bar torment the bartender who seems good enough, but just brings it on himself I suppose.",
+      "true_label": 1,
+      "gnn_prob": 0.5300014615058899,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "자매 식당 이름, 직원과 사장에 대한 구체적이고 인간적인 묘사, 맥주 리스트와 음식에 대한 현실적인 평가 등 실제 방문 경험이 생생하게 담겨 있습니다. 인위적인 홍보나 복붙형 문체가 아닌 자연스러운 어투이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "I was excited to go to this place after all the hype I hear and seeing the constant posts of people going there and raving about the ramen. I attempted to go to this place 4 times before I actually ate here. Each of the first four times I gave up as the wait was over an hour and given to many food options in that adjacent blocks I always opted to go somewhere else. When I finally actually here I was disappointed. The ramen is average and their is nothing special about it at all. There are MANY ramen spots that have comparable quality at a FRACTION of the price. The decor is nice, the waiter was polite.",
+      "true_label": 0,
+      "gnn_prob": 0.4050861895084381,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "여러 번의 방문 시도와 대기 시간 등 구체적인 경험이 서술되어 있으며, 음식 맛에 대한 실망감과 직원의 친절함 등 장단점을 균형 있게 평가했습니다. 3.0이라는 중간 평점과 리뷰 내용이 완벽히 일치하므로 정상적인 실제 고객 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Restaurant is a little loud, service is quick and friendly. I believe this place should have delicious dishes. We ordered sate ayam which tasted quite good. However the fried pork and rendang were quite dissapointing. The rendang meat was not chewable. We will pick noodles for our next try here. (and they only accept cash here..)",
+      "true_label": 0,
+      "gnn_prob": 0.4678539037704468,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 주문한 특정 메뉴(사테 아얌, 렌당 등), 식당 분위기, 결제 방식(현금만 가능) 등 실제 방문 경험이 매우 구체적으로 묘사되어 있습니다. 긍정적인 부분과 부정적인 평가가 혼재되어 있어 3.0이라는 중간 평점과 자연스럽게 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "A little pricey for french fries but SO worth it Like 20 sauces to choose from and literally some of the best fresh cut fries in the city. My personal favorite is the poutine (Gravy and chesse curds mmm) They give you quite a bit, so stick with the medium or split the large",
+      "true_label": 0,
+      "gnn_prob": 0.5820627212524414,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "메뉴(푸틴, 20가지 소스)와 양(미디엄 추천)에 대한 매우 구체적인 경험과 실질적인 팁이 자연스러운 어투로 작성되어 있습니다. '약간 비싸다'는 솔직한 평가와 4점의 평점이 모순 없이 일치하여 실제 고객의 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "best place to eat in china town, PERIOD. everything i have ever gotten from here is delicious and really affordable. their service is super fast and some of the waiters may seem like they are on crack coz they keep comin back over and over until you order. i can see how this may make you feel like they are tryin to rush you out, but they really dont. they serve you fast but dont rush you. ive always had to ask for the check. best thing i like is the curried chicken with rice, then addin mixed veggies (extra 2 bucks) with rice comes out to 8-9 dollars for plenty of great tasting food. for me and my gf this fills both of us and usually leaves some leftovers (shes a really light eater though). oh and they serve tea every time as soon as they seat you for free. great dining experience and its usually packed. even while its packed they still serve you really fast.",
+      "true_label": 0,
+      "gnn_prob": 0.4452765882015228,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 특정 메뉴(curried chicken)와 추가 비용(extra 2 bucks), 종업원의 독특한 행동 등 실제 방문하지 않고는 알기 어려운 구체적인 경험이 생생하게 서술되어 있습니다. 인위적인 홍보성 어투가 아닌 자연스러운 개인의 감상과 상황(여자친구와의 식사량 등)이 담겨 있어 정상 리뷰로 확신합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Not the best service in the world, that's okay.  Yummy food, creative.  amazing tea.  will be back very soon.",
+      "true_label": 0,
+      "gnn_prob": 0.49038830399513245,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "서비스에 대한 솔직한 아쉬움과 음식 및 차에 대한 구체적인 칭찬이 혼합되어 있어 인위적인 조작 리뷰로 보기 어렵습니다. 약간의 단점에도 불구하고 전체적인 만족도를 바탕으로 5점을 부여한 자연스러운 실제 고객의 리뷰 패턴입니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "On first Friday my party of four had dinner at the revamped khyber, and I would totally go back. We waited about a half hour to be seated but we killed time with a beer from the bar. Its a pretty chill bar to sit at, but its a bit dark if you wanna see the food your eating..Lots of beer on tap though, i had my fail safe Franziskaner hefeweizen, always delicious. We sat down and had pretty good service, nice guy. The food was pretty tasty. I wasn't trying to eat a huge southern meal so I ordered a \"creole caesar\" salad with grilled chicken and a side of sweet potato fries, I love those things, and these were some of the best I've had! The salad was actually really well dressed and the chicken was good too. It was all romaine but the pieces were a good size. Overall a really satisfying and tasty salad, however, the \"creole\" was totally lost. I ended up adding some Crystal hot sauce for some zip. We also had fried green tomatoes which were pretty well cooked and had a good sauce accompanying them. The \"vegan\" collard greens were awesome and hard to believe they were vegan, really garlicky. Yum! The hot sausage po boy was pretty good, and pretty darn spicy. There was a bit too much mayo but the pickles were  bangin. The Mac and cheese was pretty standard, good but nothing to write home about. So yeah, good stuff. It was odd sitting in the room that used to be a stage, but it's a nice room and nicely lit, kinda dark but brighter than the bar. I'm a little sad about the stage being gone, but I am happy I got to the shows there before it was gone. The best one I think was Eagles of Death Metal, sold out and wild. It was sweet.",
+      "true_label": 1,
+      "gnn_prob": 0.4279167652130127,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 인원, 대기 시간, 주문한 특정 맥주와 메뉴(크레올 시저 샐러드, 고구마 튀김) 등 실제 경험이 매우 구체적이고 자연스럽게 묘사되어 있습니다. 평점 4.0과 부합하는 현실적이고 진정성 있는 평가이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "The food stuff is so tasty and full of enjoyable ans the staff service is so  good specially meal and environment of this restaurant is too much good with neat and clean is everything",
+      "true_label": 0,
+      "gnn_prob": 0.5597361922264099,
+      "llm_pred": 1,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "구체적인 메뉴나 경험에 대한 언급 없이 'food stuff', 'too much good' 등 모호하고 어색한 칭찬만 반복하고 있습니다. 이는 전형적인 기계적 생성 혹은 복붙형 가짜 리뷰의 인위적인 문체에 해당합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "A trip to New York is not complete without getting pizza so we made the treck out to Brooklyn to find Grimaldi's. We came around 3:30 so there wasn't too many people and the wait was short. As you walk in you can hit in the face with freshly baked pizza. It's good pizza, perfect crust, thin and crispy, and great toppings. The only reason why I didn't give it a 5 star rating is becuase i've had way better, yes I'm comparing New York style pizza to California style, but I can do what I want I'm giving them a 4.",
+      "true_label": 1,
+      "gnn_prob": 0.559927761554718,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시간(3시 30분), 대기 시간, 피자의 식감(얇고 바삭함) 등 실제 경험이 매우 구체적으로 묘사되어 있습니다. 또한 4점을 준 이유를 타 지역 피자와의 개인적인 취향 비교를 통해 자연스럽게 설명하고 있어 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Love this place. The tacos are cheap and delicious.  Big fan of the pez tacos and the al pastor tacos.   Nice selection of beer.  Friendly staff.  Nice vibe. Cash only.  There is an ATM inside.",
+      "true_label": 0,
+      "gnn_prob": 0.4582403004169464,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴(pez tacos, al pastor tacos)와 매장의 실질적인 정보(현금 결제만 가능, 내부 ATM 구비)가 구체적으로 언급되어 있습니다. 이는 실제 방문 경험에서 우러나온 자연스러운 리뷰의 전형적인 특징입니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "I was here on a Friday night. I arrived around 9. The place was packed by 10:30 but luckily I found a seat at the bar. Daniel...yeah he's awesome. We chatted as much as he had time for since he was the only one working the bar. Drinks were very cheap. wow. Of course, I just moved here from San Francisco. Honestly though. Our cocktails are $9-$15. Martinis can be around $18. A single G&T wells is $8. There's is only $5.50. okay so I guess that's in line with the cost of living in New Hampshire. but it was served to me in a 16 ounce beer glass (basically what you'd call a double at most bars) Service was fast. The crowd was great. I had fun, met some new locals and took some great pix (attached them to this yelp page). Really had a good time and looking forward to coming back.",
+      "true_label": 0,
+      "gnn_prob": 0.5210015177726746,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시간, 바텐더의 이름(Daniel), 타 지역과의 구체적인 주류 가격 비교 등 실제 방문자만 알 수 있는 상세한 경험이 포함되어 있습니다. 인위적인 홍보나 복붙형 문체가 아닌, 개인의 생생한 후기가 담긴 자연스러운 텍스트이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 1.0,
+      "text": "A very expensive, pretentious restaurant that serves mediocre small plates. Although the Chef recommends three plates per person, I think you can actually get away with two. The food was not fresh and seemed to have the precooked feel to it. The scallops were fishy and had no unique flavor. The ESCALIVADA (Roasted Peppers & Eggplant, Cipollini Onions & Confit Tomatoes) felt like a week old marinade and isn't worth ones stomach. Finally, the MADRE E HIJO (Chicken Breast, Fried Egg, Mojama & Truffles) sounded good, but again was dry and even the egg tasted off. There is really something wrong here. Also, I highly recommend that you avoid sitting at the bar facing the chefs. Your back is to the restaurant and all you feel are the servers walking back and forth. That motion actually creates an eery feeling of being on a boat and hence some motion sickness is possible. Not a great experience. A high price point. A loud restaurant with poor seating. Food was off that night. Can't recommend. I am sorry. Good luck in Philadelphia.",
+      "true_label": 1,
+      "gnn_prob": 0.571439266204834,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴명(ESCALIVADA 등)과 식감, 바 좌석의 불편함 등 실제 방문하지 않으면 알기 어려운 구체적인 경험이 상세히 묘사되어 있습니다. 1점 평점과 일치하는 자연스럽고 타당한 비판이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "I love hole in the wall restaurants, and this is probably one of the most well known in lower manhattan.  With 4 dumplings for $1.25, there's no reason to complain about price, but one must be savvy when ordering.  Having tried a wide variety of the menu's offerings, here the low down on what to order when navigating Vanessa's: Chive and Pork or Cabbage and Pork Dumplings- nothing special, no better than the frozen variety.   Pork Fried bun- quite good, and actually a bargain as this is harder to find in chinatown than dollar dumplings. Sesame pancake- plain, but great when dipped in the dumpling sauce. Keep in mind this is more of a bread consistency, not the fried, greasy scallion pancake most expect. Sesame Pancake with roasted pork- This was the standout of the order, delicious,, and at $2.50, still a deal.  The pork juices were sopped up in the pancake, and the edges of the pork are crispy, truely delicious. Wonton Noodle soup- not special, on par with takeout soup. All in all, you can find a good, cheap meal at Vanessa's, just be careful!",
+      "true_label": 1,
+      "gnn_prob": 0.5537629127502441,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 식당 이름, 가격, 개별 메뉴에 대한 장단점(일부는 평범하고 일부는 훌륭함) 등 실제 방문 경험이 매우 구체적으로 서술되어 있습니다. 3.0이라는 중립적 평점과 리뷰의 균형 잡힌 평가가 자연스럽게 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "The countless times i drove from Northern Jersey to Philly just to get Pat's has finally struck me to write a review. not even to the fact that i lived around it for almost a year!!!.   Its one of those things that your speechless about every time you have it.  But honestly when it comes to Authentic Cheese steaks Pat's fills that spot for me and the other 540 yelpers. It's the kings of steaks around Philadelphia. the service is as fast as you blink, your cheese steak is ready in about 10 seconds while you get your change back. there is a lot of options to go with. personally i like the original CHEESE W/ Whiz(cheese steak with onions and Cheese whiz). Just make sure your ready before you go up and order, these guys have the patient of a Toddler!!!! And if you just felt like going across the street for a little comparison save your time and money because it does not fill the category of a Cheese steak, the lights and the show are deceiving but your taste buds will be very disappointed.",
+      "true_label": 1,
+      "gnn_prob": 0.44139981269836426,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 특정 지역과 구체적인 메뉴(CHEESE W/ Whiz), 실제 방문객만 알 수 있는 서비스 특징(매우 빠른 속도, 참을성 없는 직원)이 생생하게 묘사되어 있습니다. 인위적인 홍보나 복붙형 문체가 아닌, 실제 고객의 자연스러운 경험담이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "We had breakfast at Pine during our stay at the Inn.  It's an attractive room and the service was good.  I opted for the homemade corn beef hash and eggs and my wife had eggs Benedict on a potato pancake and spinach ....both above average.  It's sad when breakfast is poorly executed and we were not disappointed.  If you are looking for something a little nicer than a diner .... This is the place.  My only criticism is an upscale breakfast should include freshly squeezed OJ not the tropicana obviously served.",
+      "true_label": 1,
+      "gnn_prob": 0.5056822299957275,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문한 메뉴(콘비프 해시, 감자 팬케이크 에그 베네딕트)에 대한 구체적인 묘사와 시판 오렌지 주스에 대한 현실적이고 아쉬운 점이 상세히 적혀 있습니다. 이러한 균형 잡힌 구체적 피드백은 실제 방문자의 자연스러운 경험담으로 4.0이라는 평점과도 완벽하게 일치합니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "Not sure what I'm missing here, but this was definitely our most disappointing dinner while out in NY. What am I missing here??? After hearing so much hype about this burger, I booked us a reservation three days later from when I called. I assumed that this could only mean that this burger will help you realize the meaning of life. We went ahead and shared the black label burger, and the mesclun salad. The salad was literally nothing more than greens and goat cheese. As for the burger, it was just bread and meat, which furthermore, increased my expectations for this thing. Sadly enough, my expectations were not even the least bit close to being met. Now by no means was the burger disgusting or \"bad,\" but wasn't much more impressive than... an in n' out burger? The rest of the table also was just as disappointed as well. Charging $26 for this burger makes Baby Jesus cry... and made me upset. I will mention that their fries were damn tasty. Too bad I didn't think about stuffing a whole bunch of them in the burger to enhance its flavor.... Unless you're that pretentious douche bag that has to dine at such hyped-up, \"renowned\" spots just for bragging rights, skip this place and just hit shake shack.",
+      "true_label": 0,
+      "gnn_prob": 0.5769057869911194,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '블랙 라벨 버거', '메스클런 샐러드' 등 구체적인 메뉴와 뉴욕에서의 예약 과정이 매우 상세하고 자연스럽게 묘사되어 있습니다. 높은 기대에 미치지 못했다는 구체적인 실망감이 2.0이라는 평점과 정확히 일치하므로 실제 고객의 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Stumbled upon this place by accident and I must say it was worth it. This place and Prosperity has the best dumplings..sucks that the dumplings went up by a quarter for 4 of them but they are so good",
+      "true_label": 0,
+      "gnn_prob": 0.5979428291320801,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "다른 식당('Prosperity')과의 비교 및 '만두 4개에 25센트가 올랐다'는 매우 구체적인 가격 변동을 언급한 점이 실제 방문 경험을 강력히 뒷받침합니다. 5점 만점임에도 사소한 아쉬움을 자연스럽게 표현하여 인위적인 홍보성 리뷰와 거리가 멉니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Mmmmm Mmmmmm Mmmmmm!!! Get an absolutely delicious bowl of hand made noodles for under $7.  This tiny shop servers up asian comfort food at its best.  If you order the hand drawn noodles you can watch the guy in the kitchen yank and twirl that dough until the hair fine noodles are dropped into your soup.  An art form in itself.  Skip that value meal and try this place for lunch or dinner. Le Bec Fin is a 5 star restaurant and so is Nanzhou.  How, you may ask, is the epitomy of classic french food served by a team of staff beckoning to your every whim in a beautiful silk parlor the same as a cheap hole in the wall with neon in the windows and where you'll probably have to sit with some strangers because they have no room?  Because they both are exactly what they're supposed to be at their best.  Nanzhou is quick, cheap, bare bones, and delicious.  In and out in 15 minutes and completely satisfied.  What more could you ask for??",
+      "true_label": 0,
+      "gnn_prob": 0.5886356234550476,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "수타면을 만드는 과정, 7달러 미만의 가격, 협소한 식당 분위기 등 실제 방문 경험이 매우 구체적이고 생생하게 묘사되어 있습니다. 다른 고급 식당과의 비교를 통해 평점 5점을 준 이유를 자신만의 언어로 자연스럽게 설명하고 있어 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "We are in town for the weekend, and decided to eat breakfast here. We arrived at 10 am, and were seated by 1015. Ordered pancakes, bacon, and morning potatoes. Expect powdered sugar on your pancakes, which were good. Morning potatoes had rosemary for a really good flavor, and the bacon was cooked perfectly. Staff was great, food was good, and wait time was minimal.",
+      "true_label": 1,
+      "gnn_prob": 0.4182368516921997,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 및 대기 시간, 주문한 메뉴와 맛의 디테일(로즈마리 향, 슈가 파우더) 등 실제 경험이 매우 구체적으로 묘사되어 있습니다. 인위적인 어투 없이 평점과 내용이 자연스럽게 부합하는 정상적인 리뷰입니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Great vibe and music. Spectacular Pork---nose to tail, literally! Great and knowledgeable staff, The most affordable vetri establishment.",
+      "true_label": 1,
+      "gnn_prob": 0.4460292458534241,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "리뷰에 '코부터 꼬리까지(nose to tail)'라는 구체적인 요리 특징과 특정 레스토랑 그룹('vetri establishment')이 언급되어 있어 실제 방문자의 생생한 경험으로 보입니다. 평점 5점과 긍정적인 내용이 자연스럽게 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Stopped in for a drink after a bad experience at A.kitchen. Here we got a very friendly bartender in a very nice environment. Service was excellent.  Bartender provided us with a complimentary tasting sample that was extremely delicious. We both agreed to visit Tinto again for dinner as our next dinning night out.  I don't think we will be disappointed.",
+      "true_label": 1,
+      "gnn_prob": 0.41836461424827576,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "이전 방문지(A.kitchen)와 해당 식당(Tinto)의 이름, 무료 시음 샘플 제공 등 실제 경험에 기반한 구체적인 정황이 포함되어 있습니다. 평점(4.0)과 긍정적인 리뷰 내용이 자연스럽게 일치하므로 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "My friend and I went on a Thursday night at 6:45pm. The wait was about an hour. We were disappointed when we were told that there was no more grilled squid on the menu because it's seasonal. Avo tuna was not good. Tuna was sort of chewy. Avocado was too salty with the soy sauce. What making me to rate it 4 stars is really the ramen. I can eat really spicy food so I ordered the extra spicy totto ramen. Not too spicy for me. It matched my taste. The texture of the noodles was perfect. The broth was delicious. As the menu states, no MSG is used. I don't know if it's true, but I can say my friend and I didn't get thirsty after having the ramen. We were both satisfied. Definitely going back for more.",
+      "true_label": 0,
+      "gnn_prob": 0.5209563970565796,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시간, 대기 시간, 품절 메뉴 및 주문한 음식의 장단점(아보 참치의 짠맛, 라멘의 식감 등)이 매우 구체적으로 묘사되어 있습니다. 아쉬운 점이 있었음에도 메인 요리의 맛 때문에 4점을 주었다는 논리적 설명이 있어 실제 고객의 자연스러운 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "I've ordered food probably 5 times from here and eaten in the restaurant and the food is always delicious. May not be 100% authentic but it's NJ(what do you expect). The service is always great and food is consistently good. I love the veggie enchiladas from here and my husband loves the tacos, enchiladas and nachos. Nothing compares to the Mexican food from Cali that I'm used too, but this is by far the Best Mexican spot around here.",
+      "true_label": 1,
+      "gnn_prob": 0.5005996227264404,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문 횟수, 특정 메뉴(채식 엔칠라다, 타코 등), 캘리포니아 멕시칸 음식과의 비교 등 실제 경험이 매우 구체적으로 서술되어 있습니다. 무조건적인 찬양이 아니라 지역적 특성을 고려한 자연스러운 평가가 포함되어 있어 정상 리뷰로 확신합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I've been to Woorijip dozens of times for lunch and will continue to go a dozen more times. You have two options when you enter: 1. get lbs and lbs of food at the buffet, from about 20 different choices. 2. go to the back and get something prepackaged. They're constantly bringing out fresh food for the buffet, which is divided between a hot and cold section. Some of my favorites are the vegetable pancakes, kimchi pancakes, kale salad, bulgogi, and kimchi. I avoid the fish here. If you want a relaxing meal, don't go. But if you want to bring food to the park or office, it's a solid choice. Also, the music they play while you wait in line is sometimes hilarious. Listen for it.",
+      "true_label": 1,
+      "gnn_prob": 0.5559639930725098,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "매장 이용 방식(뷔페와 포장), 구체적인 선호/비선호 메뉴(생선은 피함), 포장 추천 등 실제 방문 경험이 매우 상세하고 자연스럽게 묘사되어 있습니다. 무조건적인 칭찬이 아닌 단점과 이용 팁을 포함한 균형 잡힌 평가이므로 정상 리뷰로 확신합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "The pizza here is very delicious!  The cheese is unlike most mozzarella from other pizza places, and the pepperoni is heavenly. However my girlfriend and I ordered the bruschetta to start off and it was way too loaded with tomatoes. I also don't like how there are NO FREE REFILLS on fountain sodas...I mean, come on! It's a pizza place!   The pizza is everything it's toted to be and being the \"first\" pizza joint in the US, I definitely recommend it.",
+      "true_label": 0,
+      "gnn_prob": 0.5109604001045227,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "여자친구와 함께 주문한 브루스케타의 토마토 양, 탄산음료 리필 불가 등 실제 방문 경험이 묻어나는 구체적인 불만 사항이 포함되어 있습니다. 피자에 대한 극찬과 아쉬운 점이 자연스럽게 혼합되어 4.0점이라는 평점과 잘 부합하므로 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "good chips.  good beer friendly service",
+      "true_label": 0,
+      "gnn_prob": 0.5610389113426208,
+      "llm_pred": 0,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "'chips', 'beer' 등 구체적인 메뉴와 서비스 경험을 직접적으로 언급하고 있어 실제 방문객의 작성물로 보입니다. 대소문자나 구두점을 엄격히 지키지 않은 가볍고 자연스러운 문체가 4.0점의 긍정적인 평점과 잘 부합하여 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "I was excited to learn that a new restaurant had opened beside Local 44. When I heard it was a BYOB I was even more thrilled. Though I enjoyed my food, Tampopo seems to be suffering from a serious identity crisis. The space is stark and the lighting is offensive. The huge, uncovered windows made me feel as though I were on display to everyone who passed by. Yes, it's a BYO but I drank my wine out of a green plastic cup and carried my food to the table on a tray. A tray! What is this place, any way? It is reminiscent of an elementary school cafeteria.  They have a lot of potential with that space and with pretty good food but the ambiance was NON EXISTENT. We were in and out of there pretty quickly, there was no reason to take it slow and enjoy our meal. My date liked his food, he had spicy noodle something. I had the shrimp katsu bento box which I thought was good. In the future I will get food from Tampopo but definitely to go. I will also stare through the big windows at the people sitting uncomfortably in the dining area as I pass by.",
+      "true_label": 0,
+      "gnn_prob": 0.5547999739646912,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '녹색 플라스틱 컵에 와인을 마셨다'거나 '식판에 음식을 날랐다'는 등 실제 방문하지 않고는 쓸 수 없는 매우 구체적인 경험이 생생하게 묘사되어 있습니다. 음식은 좋았으나 식당의 분위기가 아쉬웠다는 내용이 3.0이라는 중간 평점과 완벽하게 일치하므로 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Geno's is better.  I know people deem it too flashy and a \"tourist spot\".  Well this tourist prefers a \"Cheese Whiz Wit\" at Geno's.  Love you Pat's...you are good.",
+      "true_label": 0,
+      "gnn_prob": 0.49694594740867615,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 'Cheese Whiz Wit'과 같은 구체적인 메뉴와 경쟁사(Geno's)와의 자연스러운 비교가 포함되어 있어 실제 경험을 바탕으로 작성된 것으로 보입니다. 3점이라는 평점 또한 경쟁사를 더 선호하지만 해당 식당도 괜찮다는 리뷰 내용과 잘 부합하여 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Very Small, cheap, cute restaurant with open kitchen in the middle for all to see. The Curry was a bit too salty for my mom who believes she can make better...The Ratchaburi dry noodles was good, meat very tender, but I had soup on side, and it was less than warm. I would go back with friends, for a neat Thai experience, but my parents will probably not want to to come back. Note that they don't take AMEX and there's a $15 min for credit card",
+      "true_label": 0,
+      "gnn_prob": 0.4298338294029236,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "음식의 맛과 온도, 동행자의 반응, 결제 조건 등 실제 방문하지 않으면 알기 어려운 구체적인 경험이 상세히 적혀 있습니다. 장단점을 균형 있게 언급한 점이 3.0이라는 평점과 자연스럽게 일치하여 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I want to give this place 5 stars, I really do but I just can't bring myself to do it. The artichoke pizza is absolutely delicious. So good that you're tastebuds will be screaming for more once you've eaten you're entire slice. The problem is, it can be overly greasy and for the price (30 something dollars for a pie??!!) I've subtracted one star. I've been here twice now, and the second time I went my pizza was cold. Service is crappy at best as they don't pay much attention to you and are very curt with their replies. They heated my slice and gave it to me but obviously did a poor job since it was cold when I bit into it. I love the pizza here, but could do without the pretentious pizza pricks stealing our money.",
+      "true_label": 0,
+      "gnn_prob": 0.5460768938064575,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴(아티초크 피자), 구체적인 가격(30달러대), 재가열 시의 문제점 등 실제 방문하지 않고는 알 수 없는 상세한 경험이 자연스럽게 서술되어 있습니다. 음식 맛에 대한 극찬과 서비스에 대한 불만이 논리적으로 결합되어 평점 4점을 부여한 이유가 명확하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "HEAVEN between two slices of bread! Give me cheese, cured meats, pesto, and arugula delicately panini-pressed by these guys any day of the week! This place is a guilty pleasure of mine my hands-down favorite restaurant in Astoria thus far. To top it all off, they have a well-priced wine list, friendly staff, and a gorgeous backyard dining area during the warmer months.",
+      "true_label": 0,
+      "gnn_prob": 0.4282661974430084,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "치즈, 페스토, 루꼴라 등 구체적인 식재료와 파니니 조리 방식, 그리고 야외 식사 공간 등 실제 방문 경험이 생생하게 묘사되어 있습니다. 평점과 내용이 잘 부합하며, 인위적인 홍보성 문구보다는 개인의 취향이 자연스럽게 반영된 정상 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "I have been here a few times and mainly because I'm dragged there. The food is good but I hate waiting for a table. On average it is 45 mins, and if it's chilly that just isn't gonna happen. The salads are fresh and good, big slab of feta. Good. The grilled octopus, good. The fried white fish for my son was amazing, wow it was better than what I ordered. I always get the beets, which are nice but way too oily. The calamari is fresh..so food is good. However, the wait that last time passed an hour 15 mins, plus the rude to mediocre service and madhouse environment are not worth it. So due to them acquiring fresh seafood it is enough of a reason for everything else lacking? Our desserts (they have one choice) were literally thrown at us AND FORGET ANY kick back and enjoy your coffee moment here. It's a \"eat the dessert and get out fast mood\" type of place.  I never felt relaxed, the crowds of people waiting staring at you eat kill that and the chaos. No way...five stars???. This place is not a five star place. People who rave about this place have clearly been deprived of fresh seafood in their lives...like they never realized it could be fresh?? Yes, it's fresh....relax....sorry but it is still just not that amazing! These people need to get out more.",
+      "true_label": 1,
+      "gnn_prob": 0.522121250629425,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 주문한 메뉴(페타 치즈, 문어, 생선 튀김 등)와 대기 시간, 서비스에 대한 구체적이고 생생한 경험이 담겨 있습니다. 음식은 훌륭하지만 서비스와 대기 시간이 불만족스럽다는 내용이 3.0이라는 중간 평점과 자연스럽게 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "This is as good as it gets for seafood.  I loved this place!!  It's a tiny little hole in the wall but you gotta love that small cozy feel.  I haven't been back in a couple years now (hey, I live outta state) so I don't know if it's changed much.  When I went they had 7 or eight tables, the kitchen was basically in the dining room, and the menu was written on the wall.  Big cool points! Tiny as it was you could really tell they cared about what they were doing.  On one dish they had a deep fried egg yolk on top of rare tuna.  How you can fry an egg yolk without breaking it is completely beyond me.  But that sort of time and effort is seen in every dish.  The taste of the food is absolutely sublime. Each dish is spot on. Even if you're not a big fish fan you owe it to your self to try little fish!",
+      "true_label": 0,
+      "gnn_prob": 0.43588578701019287,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "7~8개의 테이블, 벽에 적힌 메뉴, 레어 참치 위에 올린 튀긴 계란 노른자 등 실제 방문하지 않고는 알 수 없는 매우 구체적인 경험이 자연스러운 어투로 작성되었습니다. 평점과 내용이 일치하며 인위적인 홍보성 멘트가 없어 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "I love the control freak salad, but the rest of the food is really mediocre. This place is all about the theme and that is what you pay for. There is no care taken with the food.",
+      "true_label": 0,
+      "gnn_prob": 0.47382593154907227,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 'control freak salad'라는 구체적인 메뉴명과 식당의 테마에 대한 개인적인 감상이 포함되어 있어 실제 방문 경험이 뚜렷하게 나타납니다. 또한 3점이라는 중간 평점이 일부 메뉴에 대한 호평과 나머지 음식에 대한 실망감이라는 리뷰 내용과 자연스럽게 일치하므로 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I'm torn between having the best burger of my life at Village Whiskey, but then also having an above-average one.  Same goes for the Pork Sammy and the duck fat fries.  But because it's so hard to find a burger as good as the first one I had here cooked medium with a fried egg on top, I'm sticking with 4 stars.",
+      "true_label": 1,
+      "gnn_prob": 0.5041726231575012,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴(오리 기름 감자튀김, 계란 프라이를 얹은 미디엄 버거)와 조리 상태 등 실제 방문 경험이 매우 구체적으로 묘사되어 있습니다. 방문 시점 간의 맛 편차를 솔직하게 비교하며 4점을 부여한 이유가 논리적이고 자연스러워 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "I thought this restaurant was overrated.  Definately does not live up to the hype.  Food is fine, just not as spectacular as people said.  Ambience is also lame.  Tables for two about as small as a newspaper.  Don't get all the fuss.",
+      "true_label": 0,
+      "gnn_prob": 0.4899497926235199,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰 내용 중 '2인용 테이블이 신문지 크기만 하다'는 매우 구체적이고 시각적인 묘사가 포함되어 있어 실제 방문 경험을 바탕으로 작성된 것으로 보입니다. 부여된 평점(2.0)과 식당에 대한 실망감을 표현한 텍스트의 맥락도 자연스럽게 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "I wish this place was in Texas.  If you love great food of all types this is the place to go.  This is on the top of my revisit list next time in PA.",
+      "true_label": 0,
+      "gnn_prob": 0.5478893518447876,
+      "llm_pred": 0,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "특정 메뉴에 대한 구체적인 언급은 없으나, 타 지역(Texas) 거주자가 펜실베이니아(PA) 방문 시 느낀 만족감과 재방문 의사를 자연스럽게 표현하고 있습니다. 기계적인 복붙이나 인위적인 홍보성 어투가 아닌, 여행객의 진정성 있는 감상으로 보여 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Amazing food, pretty waitresses and quick service - even worth the hour wait to be seated. I recommend the corn for an appetizer, and pulled pork for the entree. Only thing I would improve is a tad more sangria per pitcher, felt like getting glasses wouldve been worth it more.",
+      "true_label": 0,
+      "gnn_prob": 0.5033210515975952,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '1시간의 대기', '애피타이저로 옥수수', '메인으로 풀드 포크' 등 실제 방문하지 않고는 작성하기 힘든 구체적인 경험이 명시되어 있습니다. 또한 샹그리아 양에 대한 아쉬움과 같은 솔직하고 현실적인 피드백이 포함되어 있어 매우 자연스러운 실제 고객의 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Solid ramen. Long wait.",
+      "true_label": 0,
+      "gnn_prob": 0.4978499412536621,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "특정 메뉴(라멘)에 대한 긍정적 평가와 '긴 대기 시간'이라는 구체적인 단점이 함께 언급되어 있어 실제 방문객의 자연스러운 리뷰로 보입니다. 5점 만점임에도 아쉬운 점을 솔직하게 적은 것은 인위적인 홍보성 어뷰징과 거리가 멉니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "This place has pretty good sushi. It was ranked #1 by Philly 17 so I thought it would have been more of a wow factor which is why I only gave it 4 stars. The staff is very attentive. The mix drinks are usually pretty strong (take that how you want). Overall, good place. I would recommend it.",
+      "true_label": 0,
+      "gnn_prob": 0.4317573010921478,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰어가 4점을 준 이유(Philly 17 랭킹에 비해 기대에 못 미침)와 칵테일의 강도 등 실제 방문 경험을 구체적이고 자연스럽게 서술하고 있습니다. 평점과 내용이 일치하며 인위적인 홍보성이나 복붙형 문체가 전혀 발견되지 않아 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "This place is now an institution in New York. While some people would like to say they are better than this place, or are afraid of eating street cart food, the constant turnover and fresh produce that is dropped off makes this food as fresh and tasty as anywhere else in the city. The entrepreneurs at this cart started with one cart at the south west corner of 53rd and 6th and now have both the southern corners of 6th ave covered and another corner on the north western corner of 52nd and 6th. However, most people dont know that they are all the same location. As for the food, I always recommend the lamb and rice . . . I know people call this place chicken and rice, but the lamb is really where it is at. Add as much white sauce as you want. But be very careful with the hot sauce, its super spicy.",
+      "true_label": 0,
+      "gnn_prob": 0.533062219619751,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 교차로 위치(53rd and 6th)와 메뉴(양고기와 밥, 화이트/핫 소스)에 대한 매우 구체적인 경험과 실질적인 조언이 포함되어 있습니다. 복붙형이나 인위적인 홍보가 아닌, 실제 방문자의 자연스럽고 상세한 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "The food itself wasn't bad (not the BEST Mexican food I've ever had, but not awful by any means. Pretty decent for the money.) The reason this place gets just 2 stars is because of the cruddy service we experienced during our last trip for brunch. 3/5 of us had the wrong meals delivered to our place settings. With Mexican food especially, I know everything pretty much looks the same until you cut it open (rolled up tortillas filled with goodness), so that wasn't a big deal. The problem was, the waitstaff delivered it to us incorrectly, and when we finally figured out what belonged to who, a few members of our party were missing QUITE a bit of their sides since we had already dug in. Our waitress saw what happened, said \"Oh, looks like they ate a lot of your potatoes, huh?\" and then proceeded to walk away! No \"Oh, I'm sorry for totally screwing up your order and giving it to that guy over there-- let me get you some more potatoes.\" Nothing. Not only that, but we asked for margaritas on the rocks. Our waitress informed us that \"Oh, well you get more bang for your buck with frozen.\" Okay, we'll get frozen. \"Yeah, you should try our seasonal flavored ones too.\" \"Uhh okay, we'll try the black cherry.\" Yeah, well what she neglected to tell us was that changing from on the rocks to frozen cherry was ELEVEN DOLLARS MORE. No kidding you get more bang for your buck if you pay more! Will not be going back unless they step up their game.",
+      "true_label": 0,
+      "gnn_prob": 0.46561262011528015,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "음식 맛에 대한 평가와 서비스 불만(주문 실수, 종업원의 구체적인 발언 등)이 매우 상세하고 자연스럽게 서술되어 있습니다. 평점 2점과 리뷰 내용이 논리적으로 일치하며, 실제 방문 경험이 명확히 드러나 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Great tacos and margaritas. Usually pretty packed and hard to find a seat. Worth the wait.  I particularly like the fried avocado and black bean and the shrimp tacos.",
+      "true_label": 0,
+      "gnn_prob": 0.46138429641723633,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "튀긴 아보카도, 검은 콩, 새우 타코 등 구체적인 메뉴를 언급하며 실제 식사 경험을 상세히 서술하고 있습니다. 또한 '자리가 꽉 차서 앉기 힘들다'는 현실적인 매장 상황을 포함하고 있어 인위적인 홍보성 리뷰가 아닌 정상 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "The food here was pretty good. I've been doing a vegetarian diet  and was in the mood for pizza so I decided to get the margarita and my date had the tufoli calabrese pasta dish with a pork ragu. Both dishes were great. I was also a big fan of the marinated olives. The only downside to this place is that it's really small, gets very packed and because of that it's kind of hard to carry on a conversation because it can be kind of loud. The service wasn't bad but it wasn't great either. Overall I had a nice time but wasn't really blown away by this place....  I will probably give it another try.",
+      "true_label": 0,
+      "gnn_prob": 0.5014376044273376,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문한 메뉴(마가리타 피자, 파스타 등)와 식당의 분위기(좁고 시끄러움) 등 실제 방문 경험이 매우 구체적으로 서술되어 있습니다. 장단점을 균형 있게 평가한 내용이 3.0이라는 평점과 자연스럽게 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "This is a great place to go if you've got a bit of food-ADD and are looking for a variety of flavors and textures in one meal.  Stopped by Friday evening around 8:15pm with a group of four and got miraculously seated despite a bunch of two-tops having 30 minute waits.  It's frickin' loud and crowded in there, but not totally unbearable.   Fried artichokes with sardines and walnut paste:  Yum!  The chokes were crunchy and the walnut paste had a really nice flavor. Octopus and celery salad: Nice combination of crunchy and chewy with a spicy vinegary dressing. Short ribs: Good but the sauce was a little too pedestrian-tasting for me.    Came with really good sunchokes mixed with mayo and herbs. Momofuku Ssam: My new favorite burrito substitute.  The pork was tender and had a nice unadulterated carnitas-like porky flavor.  The pureed kimchee added just the right amount of kick and the rice was good too. At $9, it was the cheapest thing on the menu, other than the $8 bread and butter that is. Manila clams: came in a thick miso soupy sauce with grilled baby corn and rice cakes that were just the right level of chewiness.   Wigwam Country Ham:  uh...it was ham. What an odd thing to have on the menu. it was cured and salty and came with mustard. Wish there were more slices of bread though. No real dessert options though.  Only mochi ice cream...booooring. The most unpleasant part of the evening was our waiter.  Well, I wouldn't say it was unpleasant, just kind of oddly pushy.  He was kinda of passive-aggressive in his efforts to get us to order more food and alcohol than we needed.  Also, he mumbled, which was unfortunate considering the noise level, but not really an issue because at some point, we just started to ignore him and just nod whenever he spoke.   The four of us had already decided on the dishes we wanted (3 apps and 3 mains) and before we could give him our order, he came over and said to us, \"Okay, this is the way it works.  Each person should order two from this side [the apps] and one from this side [mains].\"  Huh?  Uh....actually I think we're just gonna order what we've already decided upon thankyouverymuch.  Throughout our meal, he would come over under the guise of service and constantly check the level of beer remaining in our bottles and refill our beer glasses.  If  it was remotely close to being empty, he would immediately ask if we wanted another.     If I was in the neighborhood, I might come back but only if the wait wasn't totally crazy.  if it was, I'd probably just get a momofuku ssam to go and call it a night.",
+      "true_label": 0,
+      "gnn_prob": 0.5910502672195435,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시간, 대기 상황, 주문한 각 메뉴의 맛과 식감에 대한 매우 구체적이고 생생한 묘사가 포함되어 있습니다. 장점뿐만 아니라 단점(소음, 평범한 소스 맛 등)도 자연스럽게 언급하고 있어 실제 방문자의 진정성 있는 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "Ok. Not as good as the roast pork around the corner!",
+      "true_label": 0,
+      "gnn_prob": 0.5107104778289795,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "리뷰에 '근처의 로스트 포크'라는 구체적인 비교 대상이 언급되어 있어 실제 소비자의 자연스러운 경험으로 보입니다. 평점 2.0 또한 다른 곳보다 맛이 덜하다는 리뷰 내용과 일치하여 어뷰징으로 볼 수 없습니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Had a local take us as he states back in the day it was the best but now just a tourist thing to say you did. It's OK. Can't say much.",
+      "true_label": 0,
+      "gnn_prob": 0.5893747210502625,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "현지인의 안내로 방문했다는 구체적인 배경과 예전만 못하다는 솔직한 감상이 담겨 있어 매우 자연스럽습니다. 3점이라는 중간 평점 또한 '그저 그렇다(It's OK)'는 리뷰 내용과 완벽하게 일치하므로 정상적인 실제 방문 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Philly Brews! Standard Tap has one of the best selections of Philly(and area) beers in  the area. Kenzinger is standard (clever) with many other rotating beers on tap (double clever). The new(ish) outdoor seating area on the second floor is a great place to eat/drink or just hangout. Bonus for non-smokers, the outside area on the second floor (there has to be a better name for that!) doesn't allow smoking. The Standard's menu is also always changing. The Standard Burger is always a standard (ok I know and I'm sorry) with a few other staples (see?) on the menu. The food has always been amazing as I have been going there for a few years now, and never once disappointed. Exotic-ish items I have had there are antelope, octopus, soft-shell crab, and again have never been disappointed. Food can be a bit pricey but the drinks are on the cheaper side for what you are getting so it all works out in the end. It has a great location too nearby NorthBowl and a few other bar/clubs that can make for a fun bar hopping evening.",
+      "true_label": 1,
+      "gnn_prob": 0.4490675926208496,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 맥주(Kenzinger), 독특한 메뉴(영양, 문어 등), 매장 구조(2층 야외석) 등 실제 방문하지 않으면 알기 어려운 구체적인 경험이 자연스러운 어투로 담겨 있습니다. 평점과 내용이 일치하며 인위적인 홍보성이나 복붙형 문체가 아니므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I'm very happy to see such a great place at that corner of 30th Ave! I've seen food places opening and closing their doors for years in that spot, and it was a pleasant surprise to see Vesta changing the mood of that area. I've been there with friends for brunch and lunch, made reservations several times and people are amazingly friendly and ready to accommodate your needs and more. The brunch is fantastic! I love the 'warm bankie' - fried eggs with polenta, asparagus, mushrooms & truffle oil, it's served in the pan! Their weekday lunch menu, is a little limited, but good nonetheless. I had a tasty braised pork panini, but nothing out of the ordinary, except the addition of their famous and delicious brussel sprouts! Dinner menu is good and I'm planning to try it soon. Desserts are really delicious too and it's great to know that they are a community based restaurant. Astoria deserve it. As you probably noticed at this point, I am a fan!",
+      "true_label": 0,
+      "gnn_prob": 0.56187903881073,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 위치(30th Ave)와 구체적인 메뉴('warm bankie', 폴렌타 등)에 대한 상세한 묘사가 돋보입니다. 또한 평일 점심 메뉴의 아쉬운 점을 함께 언급하는 등 평점 4.0에 부합하는 균형 잡힌 실제 경험담이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Totally love the foods here. It's only a stand but trust me they serve the best food in NYC. I know because I stayed in NY for a month and everyone I know has been talking about this place. When I went to where the stall was at, the line was pretty long. At first I didn't understand why but after it was my turn, I finally knew why the line is long and form there till the end of my stay in NYC, I've been getting foods from them :)",
+      "true_label": 0,
+      "gnn_prob": 0.45884034037590027,
+      "llm_pred": 0,
+      "llm_confidence": 80.0,
+      "llm_reasoning": "노점(stand, stall)이라는 특정 매장 형태와 긴 대기열 등 현장의 상황을 자연스럽게 묘사하고 있어 실제 방문 경험이 인정됩니다. 특정 메뉴명은 없으나 여행객의 개인적인 서사와 감정이 일관되게 담겨 있어 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Decent BBQ (though not a patch on Bebe's down on 9th), reasonable prices and good local beers make this a decent stop. They also have outside seating on the not-too-crazy part of South Street, so that's nice.",
+      "true_label": 0,
+      "gnn_prob": 0.46939754486083984,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 특정 식당('Bebe's down on 9th')과의 비교 및 구체적인 지역 정보('South Street')가 포함되어 있어 실제 방문 경험이 뚜렷하게 나타납니다. 모호하거나 인위적인 홍보성 어투 없이 자연스럽고 균형 잡힌 평가를 내리고 있으므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I've had frites plenty of times in Belgium and these were comparable in a good way. The texture and crunch were dead on.  The only thing off was the size of the pieces...more like steak frittes instead of the little nubbins you find in the streets of Brugges. Portion size is huge...a regular easily fed 2 of us as an appetizer. Sauces: black truffle mayo (10+ stars) and the pesto mayo (4 stars).",
+      "true_label": 1,
+      "gnn_prob": 0.5504157543182373,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "벨기에 브뤼헤에서의 경험과 비교하며 감자튀김의 식감, 크기, 특정 소스(트러플 마요 등)에 대해 매우 구체적이고 생생하게 묘사하고 있습니다. 아쉬운 점과 좋은 점을 균형 있게 작성하여 평점 4점과 완벽히 부합하는 실제 방문 후기입니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "For the prices, I recommend reinvesting in a heater in the winter. On a 30 degree night, ambient temp was about 60. Too cold.",
+      "true_label": 1,
+      "gnn_prob": 0.5477995276451111,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "외부 온도(30도)와 실내 온도(60도)라는 매우 구체적인 수치를 언급하며 난방 시설에 대한 실제 경험을 지적하고 있습니다. '너무 춥다'는 구체적인 불만 내용이 2.0이라는 낮은 평점과 논리적으로 완벽히 일치하는 자연스러운 리뷰입니다."
+    },
+    {
+      "rating": 1.0,
+      "text": "My girl and I were in town, and decided to try one sandwich from Genos, and one from Pats.  Neither place was really more polite or had a shorter line or better seating.  In fact, at Pats we had to sit with another couple who told us they would never go to Genos because the owners are racist.  Anyhow, politics aside Genos doesn't even deserve one star based on the quality or lack thereof rather, of its sandwiches.  If you must decide for yourself don't ask for peppers on yours, because they're incredibly sweet and will dominate over every other component.  If you're in the neighborhood there's no reason not to just stick with Pats.  If you're willing to make a journey to find the actual best cheesesteak in town, go to Tony Lukes.  Far superior in every way.  Also, no tourists.  Just cockamayme Phladelphia locals.",
+      "true_label": 0,
+      "gnn_prob": 0.5712570548057556,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰어가 두 식당을 직접 비교하며 샌드위치의 피망 맛 등 구체적인 경험을 상세히 서술하고 있습니다. 평점 1점과 부정적인 리뷰 내용이 일치하며, 인위적이거나 모호한 어뷰징 패턴이 보이지 않는 자연스러운 실제 방문 리뷰입니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Love the amazing selection of beers they have on tap everytime I go there! This point in time I've gotten to know most of the bartenders and they are all pretty awesome. Food is not the greatest but definitely good for a drink with some friends or a date.",
+      "true_label": 0,
+      "gnn_prob": 0.5846872925758362,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "생맥주 종류와 바텐더에 대한 구체적인 경험이 언급되어 있으며, 음식에 대한 솔직하고 균형 잡힌 평가가 포함되어 있어 매우 자연스럽습니다. 4.0점이라는 평점 또한 리뷰의 뉘앙스(술과 분위기는 좋으나 음식은 평범함)와 정확히 일치하여 실제 방문객의 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I really enjoy this place, their soba is pretty great.  It's freshly made and the texture is just right, especially the cold soba.  Their kitchen dishes aren't bad either, but the soba is the real winner.  They have pretty reasonable lunch sets too which come with either hot or cold soba.  Their soba salad with crab is also great!  Wish they did take out, that would be my go to dish.",
+      "true_label": 0,
+      "gnn_prob": 0.48288559913635254,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "냉소바의 식감, 게살 소바 샐러드, 런치 세트 등 구체적인 메뉴와 경험이 자연스럽게 묘사되어 있습니다. 포장이 되지 않아 아쉽다는 개인적인 아쉬움까지 포함되어 있어 인위적인 홍보가 아닌 실제 방문객의 진성 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "This is a good, and unpretentious restaurant.... a perfect place for lunch or dinner. The menu is pretty short, but everything i tried was well crafted and tasted good. Their selection of beers and wines is impressive!!! Inside the place is nice, spacious, ideal for a casual get together with friends. Service is excellent. It is just slightly pricier than most  pub/restaurants in North Broad, but this is totally justified by the quality of their food (and by the 'Vetri's label'). In essence, we really like it.",
+      "true_label": 0,
+      "gnn_prob": 0.4800146222114563,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 'North Broad'나 'Vetri's label'과 같은 구체적인 지역 및 식당 정보가 포함되어 있어 실제 방문 경험임을 강하게 시사합니다. 평점과 내용이 자연스럽게 일치하며, 가격에 대한 솔직한 평가가 담겨 있어 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "i had the octopus pizza here more than a year ago, and i'm still high over it!   their pizza is top notch, their pasta is top notch, service was great. i actually like it better than vetri, but there's a bit of a personal foible there, so i won't go into it.  anyway, i would come here once a week, if i had the bankroll!",
+      "true_label": 0,
+      "gnn_prob": 0.47237998247146606,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "'문어 피자(octopus pizza)'라는 구체적인 메뉴와 타 식당('vetri')과의 비교가 포함되어 있어 실제 경험에 기반한 리뷰로 판단됩니다. 또한 개인적인 재정 상태('bankroll')를 언급하는 등 문체가 매우 자연스럽고 진정성이 느껴집니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "A friend and I visited this unique venue around 11 am and felt like having brunch here. Venue: The leather seats where in a really bad condition. It seemed like they didn't really care but in the end it has got the bar feeling rather than a restaurant ambiance. However the service/waitress was uber nice and recommended me to have the Catfish sandwich. (12 $). It was a big crispy, delicious catfish sandwich with cajun slow which was super seasoned! Loved it and will definitely come here again!",
+      "true_label": 0,
+      "gnn_prob": 0.4299054443836212,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시간, 좌석 상태, 추천받은 특정 메뉴(메기 샌드위치)와 가격 등 실제 경험이 매우 구체적으로 묘사되어 있습니다. 아쉬운 점과 만족스러운 점이 자연스럽게 혼합되어 있어 인위적인 조작이나 홍보성 리뷰로 보기 어렵습니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I love this place. I normally stop in on my way to work to buy my lunch. It's cheap and tasty, the cashier is always nice and friendly. I normally get something packed, like the kimbap, chicken sets, or inari sushi. Each thing is $5-$8 and just one thing is pretty filling. Authentic korean and won't break the bank. If you get the buffet style food then it's by weight and normally a little more expensive since it's harder to tell how much you have. This is the place if you want something small, quick, cheap, and delicious.",
+      "true_label": 0,
+      "gnn_prob": 0.4587424099445343,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 목적(출근길 점심), 구체적인 메뉴(김밥, 치킨 세트 등)와 가격대($5-$8), 뷔페식 시스템의 특징 등 실제 고객의 구체적인 경험이 매우 상세하게 작성되어 있습니다. 평점과 내용이 일치하며 인위적인 홍보성 어투가 아닌 자연스러운 방문기이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Only been here at night- the place is always full of dancing and fun",
+      "true_label": 0,
+      "gnn_prob": 0.48639047145843506,
+      "llm_pred": 0,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "\"밤에만 방문해봤다(Only been here at night)\"며 본인의 구체적인 방문 시간대와 경험적 제약을 언급한 점이 매우 자연스럽습니다. 평점 4점과 장소의 활기찬 분위기를 묘사한 긍정적인 내용이 모순 없이 잘 일치하여 실제 방문자의 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "BEWARE - there is a Halal cart on 53rd between 5th & 6th that is nicely spaced away from this one so that you can't see this one and think it's this one. BUT it is not! This cart, like its name suggests, is in fact on the corner of 53rd & 6th. Silly us. We were just too eager to try it that we ignored the fact the the cart in the middle wasn't in the corner and wasn't very appealing looking. The real cart smells real delicious, so if the cart you're about to go to isn't wearing a delicious scent, keep looking as it is not the one.",
+      "true_label": 0,
+      "gnn_prob": 0.4658254086971283,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰어가 실제 방문 과정에서 겪은 혼란과 정확한 위치, 음식 냄새 등 구체적인 경험을 자연스럽게 서술하고 있습니다. 평점과 내용이 일치하며 인위적이거나 홍보성 어투가 없어 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "I was really excited to try this place due to the reviews and recommendation by a friend. I've also never had Malaysian food before so it was all new to me. --Roti Canai-- I was expecting a nice thick curry sauce to dip in as the appetizer. I also thought that it would have been a nice share-able size. Neither was the case. The thin, homemade tortilla did a poor job in sopping up any of the thin watery curry. --Hainanese Chicken-- This really popular dish was just alright to me. The chicken comes out pre-cut into manageable pieces. I thought the sauce went well with the cold and tender chicken meat-- but I don't feel like it's so good that I have to eat it every time I come to New York. Surprisingly, the dishes did not come with rice. I think it would have been nice if we had something to eat the extra sauce with. Overall, I think I prefer the Vietnamese cold chicken salad  [goi ga] over this dish. --Spicy Thai Chicken-- Same cold chicken as the Hainanese with a different sauce. I preferred the added spiciness in this sauce and enjoyed this plate more than the other. --Service-- Service was a little spotty with some of them being very pleasant and others were not. They did allow my friend to charge her phone which was nice enough of them to do so. I was expecting to taste flavors that I have never experienced before when I came here and I was also expecting a complex range of flavors from their dishes. Both expectations were unfortunately not met but it was overall a decent meal. Tip: They only accept cash! Food: 3 Value: 3 Service: 3 Overall: 3",
+      "true_label": 0,
+      "gnn_prob": 0.5738839507102966,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰는 '로티 차나이'와 '하이난 치킨' 등 특정 메뉴의 맛과 식감을 매우 구체적으로 묘사하고 있으며, 아쉬웠던 점을 솔직하게 적어 3.0점이라는 평점과 자연스럽게 일치합니다. 복붙이나 인위적인 홍보성 어투가 전혀 없는 실제 방문자의 진성 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Whiz wit'....that's what I ordered. The first half of my sandwich had so much gristle....the second half was superb. 3 star sandwich, 4 stars total for the great experience and history.",
+      "true_label": 0,
+      "gnn_prob": 0.42435136437416077,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰어는 'Whiz wit'이라는 특정 주문 방식과 샌드위치 부위별 식감(gristle) 등 매우 구체적인 실제 경험을 서술하고 있습니다. 음식 자체는 3점이지만 장소의 역사와 경험을 고려해 최종 4점을 부여했다는 합리적인 평가 논리를 제시하므로 정상 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Chimichangas were exceptionally good and ginormous and the service was the fastest I think I've ever had. The happy hour margarita pitchers (watermelon)  for $15 were unbelievably delicious and worth the money! I cant wait to go back for more...",
+      "true_label": 0,
+      "gnn_prob": 0.4629563093185425,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "치미창가의 크기나 해피아워 마가리타 피처의 가격($15) 및 맛(수박) 등 실제 방문하지 않고는 작성하기 힘든 구체적인 경험이 포함되어 있습니다. 평점과 리뷰 내용이 자연스럽게 일치하며 인위적인 복붙형 어투로 보기 어렵습니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I am so with it! The food is excellent, and I can easily say it's one of the most enjoyable meals I have had in a long time. Savory from the first to last bite. The olive oil selection is to die for,  the two cheese selection platters with mouthwatering spreads was uncanny and the actual meal was a true treat. The seating accommodations made for our larger than expected party by the hostess (Leah), and the service provided by our waiter (Sam), made the experience that much more enjoyable. Regards Jose,",
+      "true_label": 0,
+      "gnn_prob": 0.5587843656539917,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 올리브 오일, 치즈 플래터 등 구체적인 메뉴와 호스트(Leah), 웨이터(Sam)의 이름 등 실제 방문 경험이 매우 상세하게 포함되어 있습니다. 평점과 긍정적인 내용이 잘 부합하며, 인위적인 복붙형 리뷰로 보기 어렵습니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Stumbled into this joint after I just downed a Luke's lobster roll over in St.Marks. Cool concept, huge portions and great variety of sauces. Great place to hit up late night.",
+      "true_label": 0,
+      "gnn_prob": 0.5281736254692078,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 장소(St.Marks)와 이전 식사 경험(Luke's lobster roll)을 구체적으로 언급하며 일상적인 표현(joint, hit up)을 사용하여 실제 방문 경험이 생생하게 드러납니다. 평점과 내용이 자연스럽게 부합하며 인위적인 홍보성 어투가 전혀 없어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "When i daydream about being a new yorker, this is what i think of. the pizza i've never tasted anywhere else. who knew artichoke pizza could be so indulgent? The margherita was incredible! so simple, but so tasty, with the perfect crust. It was so good I didn't even try to pat it down with a napkin. When I return to nyc, I will be here. Also, any place with a portrait of the kennedy brothers has got 5stars in my book.",
+      "true_label": 1,
+      "gnn_prob": 0.4251846373081207,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "아티초크 피자와 마르게리타 등 구체적인 메뉴 언급과 냅킨으로 기름을 닦지 않았다는 개인적 경험이 자연스럽게 녹아있습니다. 특히 매장 내부의 케네디 형제 초상화라는 매우 구체적인 디테일을 포함하고 있어 실제 방문자의 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Barbuzzo, Barbuzzo! I am so glad that you are in Philadelphia. In a city where there are a numerous amazing small restaurants, this is my favorite (and I have been to plenty).  Barbuzzo is one of those places that consistently overwhelms you with the quality of their food.  There are so many amazing dishes to choose from and the place is pretty well-priced for how good the food really is. The restaurant is the most recent of the 13th street restaurants that it also owns (Lolita, Bindi, etc. which by the way I also am obsessed with) and is also my favorite of this group of fantastic restaurants. A couple of my favorite items from the menu include the Lardo pizza (which is the best pizza I have had in my life - not exaggerating). The beet salad is also one my favorites.  Also, there classic dessert that everyone raves about is the Budino is to die for. You will be scraping the bowl clean every time.  They always have great specials with items from local farms that always please the palate too.  You can't go wrong here and the atmosphere both inside and outside is sure to please you too!! Keep in mind that because it has become an instant hit in Philly make sre to reserve or be prepared to wait (I have snuck in on a whim though so don't be afraid to ask).",
+      "true_label": 0,
+      "gnn_prob": 0.4388372302055359,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 특정 지역(필라델피아, 13번가)과 자매 식당(Lolita, Bindi), 구체적인 메뉴(Lardo pizza, beet salad) 등 실제 경험이 상세히 담겨 있습니다. 평점과 내용이 일치하며, 인위적인 홍보보다는 자연스러운 방문 후기로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Prior to going to Jackson 20 in Old Town Alexandria, VA, this was my favorite BBQ spot. I went here with two of my best friends for some good times and that is exactly what we found. They have a great beer selection which we explored while waiting for a table. We didn't have to wait long at all on a Friday night, maybe 15 minutes. The bartenders were cool, friendly, and knowledgeable. We sat down received our menus and were overwhelmed, because we wanted to try everything. We saw that they have a $24 per person BBQ sampling menu called The Lockhart, but it was for parties of 4 or more, we only had 3 :(. Worry not yelpers! They gave us the the bbq smorgasbord anyway, and not for the 4 person price, but for the 3 person price. No hassle, the waitress just said let me check and boom, we were golden. We had generous servings of pork belly, brisket, ribs, bbq chicken, and sausage; served with macaroni and cheese, jalapeno-cheddar corn bread and all of their sides. The star of the show was the pork belly! Those things were just succulent, light and delicious. The ribs were also great I would definitely order a rack of those next time I go. The jalapeno macaroni and cheese was as good as it sounds and the bbq beans were great too! The beers kept coming to wash down all the great BBQ. All in all this is a solid down home bbq joint in a city known for cheese steaks!  If you're looking for a great option while in the South Street area, don't hesitate! Bookmark it! You'll be happy you did.",
+      "true_label": 0,
+      "gnn_prob": 0.5560734868049622,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴 이름('The Lockhart'), 가격($24), 대기 시간(15분) 등 실제 방문하지 않고는 작성하기 어려운 구체적인 경험이 상세히 포함되어 있습니다. 평점과 내용이 자연스럽게 일치하며, 전형적인 실제 고객의 후기 문체를 띠고 있습니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "One day my friend and I decided to go to Grimaldi's since I have never tried it before. We waited in the rain for about over an hour just to be seated. I must say I have had better pizza than this. I recommend Artichoke! Very tasty and crunchy! Now, back to Grimaldi's...Grimaldi's pizza was really not all that. I recommend ARTICHOKE!",
+      "true_label": 0,
+      "gnn_prob": 0.4645177721977234,
+      "llm_pred": 0,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "비가 오는 날 1시간 이상 대기했다는 구체적인 상황 묘사가 있어 실제 방문 경험이 입증됩니다. 타 식당(Artichoke)을 반복해서 추천하는 내용이 있으나, 3점의 중립적 평점과 결합되어 악의적 홍보보다는 단순한 개인적 선호도 비교로 보입니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "if you can get a reservation before 10:30pm but not earlier than 6pm, lucky you. abc has nice ambience, milky ceramic mugs, and everything tastes fresh with lots of love.",
+      "true_label": 0,
+      "gnn_prob": 0.4241213798522949,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "예약 시간대에 대한 구체적인 언급과 '우윳빛 세라믹 머그잔' 등 실제 방문자만 알 수 있는 디테일이 포함되어 있습니다. 평점 4.0과 긍정적인 리뷰 내용이 자연스럽게 부합하여 정상적인 실제 경험 리뷰로 판단합니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "I know this place is new, so I won't hate on them too much... The atmostphere and decore are really great. Staff was super friendly, drinks were yummy but where they lacked most was the food. The food is everything! Started with the spicy maple bacon peanuts, they were good to snack on but not wow worthy. Next tried the burrata cheese app. It was basically a lump of mozzarella (obviously) with cheap toast on the side. They need to find a better bread supplier. It should be so easy to find good bread in center city. I was quite disappointed. For our main course, the open faced mushroom toasty. Again, disappointed. It was sautéed mushrooms on really bad bread (like texas toast type bread). It came with a small salad that had way too much dressing. It had such great potential, but fell a little flat in the flavor department. We also tried the pork colar. The pork itself was yummy, had that slow home cooked taste but again, not wow worthy. It came on top of a LARGE pile of cheese grits (way too much cheese grits). Of the 2 entrees we tried, this was the better of the 2. Lastly, desert. We had the cheese cake. It came in a cute short mason jar, which looked adorable, but made the cheesecake into this small little thing of a desert. I felt short changed :( It was tasty but could have been a bit more substancial. Overall, I know this place is new and needs to work out the kinks but they seemed to have nailed everything but the food. It was good, but it doesn't have anything to really bring me back. With all the amazing restaurants in the city, this place ranked average.",
+      "true_label": 0,
+      "gnn_prob": 0.4852239191532135,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문한 특정 메뉴(부라타 치즈, 버섯 토스트 등)와 불만족스러운 점(저렴한 빵 품질, 과도한 드레싱)을 매우 구체적으로 묘사하고 있습니다. 분위기와 서비스는 좋았으나 음식 질에 실망하여 2.0점을 부여한 점이 논리적으로 일치하는 실제 고객의 자연스러운 리뷰입니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "I love the idea of a simple burger joint that isn't McDonalds, but I think that 500 Degrees has something to work on. I went there expecting something a little more for the price I paid for my meal. I ordered a cheese burger with onions medium-rare, while the burger came out medium-rare, it also came out with about 2 lbs. of onions which were grey and cold. Not ideal. While the burger tastes decent, it was by no means remotely better than decent. The best part of my meal were the spicy fries. There were a whole bunch and they had just a hint of spice. Good enough to give you the idea that the heat was there, but not overpowering the potato flavor. I didn't try the milkshakes, but they looked pretty good. Overall, this place is decent, but not much else. Go there if your curious. I would have rather spent my money at five guys in retrospect.",
+      "true_label": 0,
+      "gnn_prob": 0.5799082517623901,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문한 버거의 굽기 정도, 양파의 상태, 감자튀김의 맛 등 실제 방문 경험이 매우 구체적이고 자연스럽게 묘사되어 있습니다. 또한 아쉬웠던 점을 바탕으로 부여한 2점이라는 평점이 리뷰 내용과 논리적으로 일치합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Quality stuff. I enjoyed the cha lua-xa xiu combo. The sandwich is big, but a bit on the dry side. The bread in particular seems to be amiss, a bit drier and crunchier than usual. The two sandwiches I've had have been pretty tame despite my enthusiastic entreaties for extra peppers. Lots of side dishes and desserts available to boot!",
+      "true_label": 0,
+      "gnn_prob": 0.406613826751709,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴명(cha lua-xa xiu combo)과 빵의 식감, 요청 사항(추가 고추)에 대한 구체적인 경험이 상세히 묘사되어 있어 실제 방문자의 리뷰가 확실합니다. 장점과 단점을 균형 있게 서술한 점이 3.0 평점과 완벽히 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "This is my go to place for delivery, they're reasonably priced, quick and the food is really good. My orders are always here within a reasonable amount of time, I've tried a bunch of menu items and I like them all. If you're looking for more traditional Mexican,  go to Las Bugambilias. If you're looking for a good meal with a nice portion size,  come here! I should also note that the watermelon juice is FANTASTIC.",
+      "true_label": 0,
+      "gnn_prob": 0.555981457233429,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "타 식당('Las Bugambilias')과의 구체적인 비교를 통해 객관적인 정보를 제공하며, '수박 주스'나 '음식 양' 등 실제 주문 경험이 자연스럽게 녹아있습니다. 무조건적인 찬양이 아닌 뉘앙스 있는 평가를 내리고 있어 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "Visited yesterday for lunch and Geno's for dinner. Decent flavor and edges out Geno's by a bit, but the next time I want a skimpy portion of meat for about $10, I'll go to Subway.  The wife felt the same way.  A better portion would have netted 3 stars.",
+      "true_label": 0,
+      "gnn_prob": 0.4371248185634613,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시기, 비교 대상(Geno's), 가격 대비 부족한 고기 양 등 실제 경험이 매우 구체적이고 자연스럽게 서술되어 있습니다. 평점 2점을 부여한 이유(양이 많았다면 3점이었을 것)가 논리적으로 명확히 설명되어 있어 실제 고객의 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "It's best to come early for dinner, luckily we did just that because there was a HUGE line as we left. We were promptly seated without having to wait. None of us were really that hungry so we just had the small cheese pie. Well I gotta say...this is real NY pizza. Honestly I expected a little more out of the pizza because I've heard so many good things about the pizza here, but perhaps I was expecting too much. Either way it was very good regardless and definitely worth trying. Most importantly of all, the history surrounding this restaurant just amazes me. It was started in the early 1900's and considered to be the originator of NY pizza! This place is a must-see, even if you're not into pizza at all.",
+      "true_label": 1,
+      "gnn_prob": 0.5128771662712097,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시간대, 대기 상황, 구체적인 주문 메뉴(작은 치즈 파이) 등 실제 경험이 매우 상세하게 묘사되어 있습니다. 특히 기대치에 비해 약간 아쉬웠다는 입체적인 평가가 포함되어 있어, 무조건적인 찬양을 늘어놓는 어뷰징 리뷰와 달리 매우 자연스럽고 신뢰할 수 있습니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "The line can actually go by pretty quickly, and there are multiple carts with the same food. Their food is very tasty and the meat absorbs a lot of flavor. I often like to eat this kind of food with a fresh salad to balance it out. You won't get that here (just some iceberg lettuce). This is meat, rice and sauce, and it's awesome the way it is. If you want anything else with it, take it home. I usually get the combo. It's a lot of food.",
+      "true_label": 1,
+      "gnn_prob": 0.4679020941257477,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "줄 서는 경험, 음식의 구성(고기, 밥, 소스, 양상추), 주로 시키는 메뉴(콤보) 등 실제 방문 경험이 매우 구체적이고 자연스럽게 묘사되어 있습니다. 평점 4.0과 부합하는 균형 잡힌 평가(맛있지만 샐러드는 부실함)를 포함하고 있어 정상 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I started coming to this place about 6 or 7 months ago, and I must say that it is CURRENTLY my go to place for a burger (my mind could change at the drop of a dime) I love the way the burgers are seasoned!!  For some reason, it calls me in my sleep.  The burgers are a good size, at times they can give you the \"beef coma\" feeling.  And for the love of little baby Jesus, the Royale is just overkill (mind you, I'm 5 foot tall and 100 lbs on a good day).  Sauce, yum, bun, yummier.  Pickles I would kill someone over. Hate onion rings in general, so can't say anything nice about those .  Fries....aiight.  Adult shakes are like going back to childhood....an alcohol induced childhood.  Beer on tap....pretty nice, however I wish they had bell's oberon (I wish everyone has bells oberon, because I am a Michigander and summer=oberon IMO). all in all, great eats, great drinks, great place!!",
+      "true_label": 0,
+      "gnn_prob": 0.4306178390979767,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 특정 메뉴('Royale', 'Adult shakes')와 본인의 신체 조건 등을 언급하며 구체적이고 유머러스한 실제 경험이 생생하게 담겨 있습니다. 양파링이나 감자튀김에 대한 솔직한 평가 등 인위적인 홍보성 리뷰에서 보기 힘든 자연스러운 문맥을 갖추고 있어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 1.0,
+      "text": "I don't like pats. Go to Geno's",
+      "true_label": 0,
+      "gnn_prob": 0.4641452133655548,
+      "llm_pred": 1,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "구체적인 이용 경험이나 근거 없이 'I don't like pats'라는 모호한 비난만 남겼으며, 'Go to Geno's'라며 경쟁 업체를 노골적으로 홍보하고 있습니다. 이는 정상적인 평가라기보다는 타 업체 홍보를 목적으로 한 어뷰징 리뷰 기준에 부합합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Texas girl meets NYC pizza love at first bite!!!! My bf and I travel A LOT together, and one of the places most traveled to for us is NYC. so I've had my fair share of ny pizza. now I am NOT a New Yorker so this review may not have as much meaning as someone that lives there and eats it regularly. This is coming from a woman that had pizza 2-3X a week though....and I LOVE good pizza. THIS IS WITHOUT A DOUBT, the BEST PIZZA I've EVER EATEN ANYWHERE. Hands down. Not the most friendly service I've ever encountered but they keep your drinks filled and the pizza is out fast. Its chewy but not too chewy with a little crispness in the crust. Thin but not so thin that its soggy. It is what I imagine heaven would be like if I got hit my a mack truck. Perfect amount of gooey cheese, insanely awesome sauce and I can't describe other than its just perfection. If you havent been there, GO!!!!! i love it, he loves it and everyone should love it, its THAT good!!!!!!",
+      "true_label": 0,
+      "gnn_prob": 0.5663362741470337,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "도우의 식감(쫄깃함, 바삭함)과 치즈의 상태에 대한 묘사가 매우 구체적이며, 서비스가 친절하지 않았다는 솔직한 평가가 포함되어 있어 인위적인 홍보성 리뷰로 보기 어렵습니다. 작성자의 개인적 배경과 유머가 섞인 자연스러운 문장 구조를 볼 때 실제 방문객의 진정성 있는 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "As a guy who purchased a home in Point Breeze I must say I'm excited to have ASB in the hood.  It's a quick walk for me and all my friends that live here too.  The food seems to have gotten better recently.  I had a pulled pork sandwich last night that was pretty stellar.  It's a decent place to go for sure.   Here's the downsides.   1. Seriously just fix the front door.  Get out a planer and shave the bottom of the door and put an arm on the top so it closes.  Every time the people come in or leave the door stays open causing the artic air to come in.  People get mad (I've seen customers cursing at each other over this) Inevitably a customer has to get up and close the door. 2.  Everybody complains about the menu locations.  We get it, you don't want to print out new menus everyday because the menu changes.  You have to get up and walk to menus which are written on the wall.  They won't put menus above the bar because the owner \"likes the mirrors to much\".  Restaurants are all about convenience.   3.  You don't get fries with any sandwich you order.  They must be ordered separately.   This may be the only place in Philly where you don't get fries.  For a $10 pulled pork sandwich that feels kind of like a rip.  Take a hint from Side Car and give people the option of fries, salad, or a little of both.",
+      "true_label": 0,
+      "gnn_prob": 0.5197693109512329,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '풀드 포크 샌드위치', '앞문 수리', '메뉴판 위치' 등 실제 방문하지 않고는 알 수 없는 매우 구체적인 경험과 불만 사항이 자연스럽게 서술되어 있습니다. 장점과 단점을 모두 언급하며 3점이라는 평점과도 완벽하게 부합하므로 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Pretty much I went to New York on a food tour, my wife and I dined at 19 restaurants in the span of 3 days. We stopped by this cart on a friends suggestion. The line was around the block... anytime I see a place that busy it has to be damn good. What is this stuff? It's chicken, lamb, rice, with some spicy sauce, and liquid crack. I didn't even drink that night, I can only imagine how this tastes after I have a few Coors Lights in me :) Hands down the most talked about meal from my trip to NY, I always recommend this place.. I'm mean it has over 1000 yelps and it's a street cart! Some of these comments are absolutely hilarious! \"This is the best food I have ever eaten!  Since I discovered this place, I have eaten here at least 50% of the week. - Min P.\" Min you're probably going need to get your colon checked. They say too much of a good thing can be bad too :) \"Soooooo im not a big street meat fan, it can be kinda gross. However, if your going to eat street meat you should def eat it from this cart. It is the best option in the city.\" - Dan M. Dan why'd you give it 3 stars? Obviously you think it's the best in the city. That's like me going to French Laundry and saying. I don't really like French Food, but this is the best place to eat in the North America so I'll give it 3 stars.",
+      "true_label": 0,
+      "gnn_prob": 0.5729455947875977,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰어가 뉴욕 여행 중 방문한 길거리 카트의 음식(치킨, 양고기, 밥, 소스)과 대기열 등 당시 상황을 매우 구체적이고 자연스럽게 묘사하고 있습니다. 인위적인 홍보나 복붙형 문체가 아닌, 실제 방문 경험과 개인적인 감상이 생생하게 담겨 있어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I had their classic Cubano & whether the buzz about Habana or the actual food itself got to me, I've wanted to return here ever since that day 2 years ago. Sadly I can provide little more insight until I return.",
+      "true_label": 0,
+      "gnn_prob": 0.43548259139060974,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "'classic Cubano'라는 구체적인 메뉴와 2년 전의 방문 경험을 언급하고 있어 실제 경험에 기반한 자연스러운 리뷰입니다. 현재 더 많은 정보를 제공하기 어렵다는 한계를 솔직하게 인정하는 점은 어뷰징 리뷰에서 찾아보기 힘든 진정성 있는 태도입니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Between Geno's and Pat's...Pat's takes it! However...this was a very unmemorable sandwich. Nice that its open 24/7. Chopped steak as opposed to slab, and good whiz. Bread got kinda mushy. Head downtown to Jim's for a better cheesesteak",
+      "true_label": 0,
+      "gnn_prob": 0.5229266285896301,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '다진 스테이크', '치즈 위즈', '물렁해진 빵' 등 실제 취식 경험이 매우 구체적으로 묘사되어 있으며 장단점을 균형 있게 평가하고 있습니다. 3점이라는 중립적인 평점과 '기억에 남지 않는 샌드위치'라는 텍스트의 뉘앙스가 완벽하게 일치하므로 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Classic Stephen Starr....dinner and a show! Faux cultural food which is annoying. I have to admit that some of his other restaurants have been very good (Blue Angel especially), but I really get tired of the restaurant dinner theatre BS...show me passion with cuisine...show me great CRAFT....not Venice in Vegas and especially not a very weak Moulin Rouge...and especially not about the $$$ which is what this is!!  Not bad food or liquor, but definitely  faux french smoke and mirrors! Bon Apetit!!!",
+      "true_label": 0,
+      "gnn_prob": 0.5936230421066284,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰어는 특정 레스토랑 경영자(Stephen Starr)와 타 식당(Blue Angel)을 구체적으로 언급하며 식당의 인위적인 분위기에 대한 본인의 주관적인 비판을 상세히 서술하고 있습니다. '음식이나 술은 나쁘지 않다'는 내용과 3점이라는 중립적인 평점이 자연스럽게 일치하므로 실제 경험이 담긴 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Call ahead.  If you get lucky, someone might answer and take your order, and then you won't have to wait on line for two hours.  If you don't pick it up, there might be hell to pay. (I could describe the thinnest, most delicious pizza in the world; I could ponder how he gets basil to grow under fluorescent lights; and so on.  But it's been done.) Think of it this way: people from Manhattan are willing to come out to Midwood.  That must mean something.",
+      "true_label": 0,
+      "gnn_prob": 0.49744799733161926,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '형광등 아래에서 자라는 바질', '맨해튼에서 미드우드까지 오는 사람들' 등 실제 방문자가 아니면 알기 힘든 매우 구체적이고 독특한 관찰이 담겨 있습니다. 평점 5점과 일치하는 자연스럽고 진정성 있는 평가이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "We drove down to Philly and tried both Pat's and Geno's.   Pat's service is no good.  Geno's is better. Pat's steak is OK, but Geno's is softer. Topping ...  well Pat's has more choices and I do like Pat's toppings more than Geno's. So Pat's verse Geno's?  Each is not super good.  :(",
+      "true_label": 0,
+      "gnn_prob": 0.4300472140312195,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "두 식당의 서비스, 고기 식감, 토핑 등을 구체적으로 비교하며 실제 방문 경험을 자연스럽게 서술하고 있습니다. 어느 곳도 특별히 뛰어나지 않다는 내용과 3.0점의 평점이 정확히 일치하여 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Me and my girlfriend came here the other day and sat on the backyard patio. The server was very nice and sweet. We ordered the grilled calamari which was good and then ordered a salad each and the sauted kale and garlic side. The salads were going down nicely until I noticed a green caterpillar in my kale plate. They took the dish away and asked if I wanted anything else but I didn't order anything. They offered us a free dessert and we made our way out.",
+      "true_label": 0,
+      "gnn_prob": 0.47419047355651855,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문한 메뉴와 음식에서 벌레가 나온 구체적인 에피소드, 그리고 직원의 대처가 매우 상세하고 자연스럽게 묘사되어 있습니다. 긍정적 경험과 부정적 경험이 혼재되어 3점이라는 중간 평점과도 완벽하게 부합하는 실제 방문자의 리뷰입니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "One of my favorites in the city. It's never disappointing. I usually get a pie with extra basil, cheese, and sauce.",
+      "true_label": 0,
+      "gnn_prob": 0.426857590675354,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 'extra basil, cheese, and sauce'와 같이 본인이 주로 주문하는 피자의 구체적인 커스텀 내역이 포함되어 있어 실제 경험을 바탕으로 한 자연스러운 리뷰로 판단됩니다. 평점 5점과 긍정적인 내용도 모순 없이 잘 부합하여 어뷰징으로 보기 어렵습니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Food is so good....but the place is small.",
+      "true_label": 0,
+      "gnn_prob": 0.5077566504478455,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "평점 3점과 '음식은 맛있지만 장소가 좁다'는 장단점이 혼합된 리뷰 내용이 모순 없이 매우 자연스럽게 일치합니다. 매장의 물리적 특성(장소가 좁음)을 구체적으로 언급한 점으로 보아 실제 방문객이 작성한 진성 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Fried potato heaven! I wanted to try each and every sauce but had to settle on just three. I am looking forward to going back and trying some other varieties, but I think I'm going to have to give my arteries a rest first. There are about three bar stools here, and three little tables with holes in them to hold your paper cone of fries. How cool is that! There is the added bonus of cheesy date songs they play here: \"Sarah Smile\" followed by \"Save the Best for Last.\" You know, songs you listen to in secret and sing along with. Don't deny it. Just so we're clear on what's being served here: walking to my table with paper plates and forks, I thought, oh the floor is slippery, it must be wet. I look down. It's not wet. Then I realize, Oh, it's covered in grease.",
+      "true_label": 0,
+      "gnn_prob": 0.4602299630641937,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 매장 내부 구조(구멍 뚫린 테이블), 재생된 특정 음악 제목, 기름기로 미끄러운 바닥 등 실제 방문하지 않고는 알 수 없는 구체적인 경험이 매우 자연스럽고 유머러스하게 묘사되어 있습니다. 평점과 내용이 일치하며 인위적인 홍보성이나 복붙형 문체가 전혀 보이지 않아 정상 리뷰로 확신합니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "The experience was a mixed bag. The bar did not carry my preferred brand which is a pretty common one. The One BIG Ice cube in the drink was stupid. The fried clam appetizer was overcooked and tough. The Shrimp Cocktail was excellent. The Entrée portions were very small - mine was likely not more than 3oz of fish -which was fresh and flavorful. My companions entree was somewhat larger .Neither of us are dessert eaters - but ordered dessert as both still hungry. Service was good The bar crowd got loud as we were eating - décor does not dampen the sound level -- tile floors nothing on the walls that absorbs sound - high ceilings - the noise bounces. Bathroom needed TP and a Mop. Would go back for Happy Hour - Not likely to go back for dinner.",
+      "true_label": 0,
+      "gnn_prob": 0.4139975607395172,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 음식의 양(3oz), 인테리어 구조(타일 바닥, 높은 천장), 화장실 상태 등 실제 방문하지 않고는 알 수 없는 매우 구체적인 경험이 담겨 있습니다. 장단점을 균형 있게 서술하며 2.0점이라는 평점과 내용이 자연스럽게 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Very efficient and fast service! Food tastes great and come in good proportions. A must try!",
+      "true_label": 0,
+      "gnn_prob": 0.5090219974517822,
+      "llm_pred": 0,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "리뷰가 다소 짧고 보편적인 칭찬 위주이나, '빠른 서비스'와 '적절한 양(good proportions)' 등 식당 이용에 대한 구체적인 평가 요소가 자연스럽게 포함되어 있습니다. 평점과 내용이 일치하며 기계적인 복붙이나 인위적인 홍보성 어투로 보기 어려워 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Very, very good!  Fresh ingredients and perfect crust!  Wow!  Yum!",
+      "true_label": 1,
+      "gnn_prob": 0.4899698495864868,
+      "llm_pred": 0,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "'완벽한 크러스트(perfect crust)'라는 특정 메뉴(피자 등)에 대한 구체적인 취식 경험이 포함되어 있어 단순 복붙형 가짜 리뷰와 차별화됩니다. 5점 평점과 일치하는 자연스러운 감탄사(Wow, Yum)가 사용되어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Had many meals here and take out as well, always great/friendly service. Great BYOB spot and very good Thai food as well.",
+      "true_label": 0,
+      "gnn_prob": 0.48705005645751953,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "BYOB(주류 반입 가능)라는 식당의 구체적인 특징과 태국 음식이라는 특정 메뉴가 언급되어 있어 실제 방문 경험이 반영된 자연스러운 리뷰입니다. 평점과 내용이 일치하며 인위적인 홍보성 어투나 복붙형 문체로 보기 어렵습니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "The Oyster House is consistently top notch.  Service, food quality, atmosphere, everything.  I've been to the Oyster House at least three or four times the past year.  We ate here last Saturday night at the oyster bar.  The staff are professional, courteous and attentive.  Their drinks are imaginative and delicious -- try the housemade rosemary lemonade for a nonalcoholic option or any one of their creative \"oyster shooters.\"  We had a dozen fresh oysters which were phenomenal.  I had the grilled lobster with herb butter & the sauteed greens (awesome); my date had snapper soup and 6 huge cocktail shrimp.  We shared the pistachio ice cream for dessert.   I love the decor -- it's fun and unpretentious but classy.  Not a flatscreen in the whole place which is a welcome change from what you usually see.  The proprietors are proud of the restaurant's history.  This is a perfect spot to grab happy hour specials, celebrate a special occasion, or just stop in for excellent seafood.  You can tell the management trains their staff well and has immense pride in their operation.  Of course I'll be back!",
+      "true_label": 1,
+      "gnn_prob": 0.5559389591217041,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 주문한 메뉴(허브 버터를 곁들인 구운 랍스터, 스내퍼 수프 등)와 방문 시기, 매장 분위기에 대한 구체적이고 개인적인 경험이 매우 상세하게 묘사되어 있습니다. 모호한 칭찬이나 인위적인 홍보성 문구가 아닌, 실제 방문객의 디테일이 살아있어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "First bottle is BYOB, there's a wine store inside with great selection and not expensive. Charcuterie and cheese are amazing. The duck salad with the poach egg = yummy!!! Ahhh I am dreaming of it right now. I think we got some pasta that was really good as well. I should have written this review earlier before I forget. I'd give this 4.5 star just because it's more expensive than $$, and only 1 BYOB but the food is great.",
+      "true_label": 0,
+      "gnn_prob": 0.5915192365646362,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "메뉴(수란을 곁들인 오리 샐러드)와 매장 정책(첫 병 BYOB) 등 실제 방문 경험이 매우 구체적으로 묘사되어 있습니다. 가격에 대한 솔직한 아쉬움을 표현하며 마음속 평점(4.5점)을 언급하는 자연스러운 어투를 볼 때 진정성 있는 정상 리뷰입니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Had the Grilled Skirt Steak (rare) with Asparagus, Spinach & Béarnaise and paired with with Flying Dog Snake Dog IPA. Cool atmosphere and great service. Solid gastropub!",
+      "true_label": 0,
+      "gnn_prob": 0.4671039581298828,
+      "llm_pred": 0,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "주문한 스테이크의 부위와 굽기 정도, 곁들인 특정 크래프트 맥주 이름까지 매우 구체적으로 묘사되어 있어 실제 방문 경험이 확실해 보입니다. 평점(3.0)에 비해 텍스트가 다소 긍정적이긴 하나, 메뉴에 대한 상세한 서술과 자연스러운 문맥이 허위 리뷰의 패턴과 거리가 멉니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Lombardi's pizza get 4 stars from me because it reminds me of real Italian pizza. The Margherita pizza is reminiscent of the one from Antica Pizzeria da Michel in Naples, Italy. Came here on Sunday night after watching Lion King on Broadway and there was no wait at all! We got a Bruchetta, a Medium Margherita Pizza, a Large Pizza with 3 toppings (Sausage, mushrooms, Spinach), and a pitcher of Blue Moon. Personally I really liked the Margherita pizza, but would have preferred Grimaldis Pizza over the Large pizza. Overall, this place has my heart just because it reminds me of the amazing pizza I had while living in Italy!",
+      "true_label": 1,
+      "gnn_prob": 0.47042423486709595,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 방문 시간, 주문한 상세 메뉴, 타 식당과의 구체적인 비교 등 실제 경험이 매우 상세하게 포함되어 있습니다. 평점 4점과 리뷰 내용이 자연스럽게 일치하며 인위적인 홍보성 어투가 없어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Banh Mi, as a food, is about as perfect as it gets.  I am continually stunned that more of these shops aren't popping up outside of New York (although I saw some in Seattle). Saigon represents Banh Mi at its pinnacle.  Their different varieties are delectable, and they've got delicious and thoughtful veggie versions.   And then there's the price.  Are they serious?  It's the best deal in town, hands down. Great work, Saigon!!",
+      "true_label": 0,
+      "gnn_prob": 0.4889368712902069,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "리뷰에 상점 이름(Saigon)과 특정 메뉴(veggie versions), 가격에 대한 구체적인 언급이 포함되어 있어 실제 방문 경험이 잘 드러납니다. 열정적인 어조이긴 하나, 만족한 고객의 자연스러운 반응으로 보이며 인위적인 복붙형 어뷰징으로 보기 어렵습니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "Atmosphere was nice, server was nice enough. We tried the free appetizer with check in and it was forgotten about. When the server brought it up we were already done our meal and were full. Lobster roll was interesting...lots of bread and at times tasted like a tuna sandwich? Probably won't go back.",
+      "true_label": 0,
+      "gnn_prob": 0.40112534165382385,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "무료 에피타이저 누락 상황과 랍스터 롤의 구체적인 맛(참치 샌드위치 같음, 빵이 많음) 등 실제 방문 경험이 매우 상세하고 자연스럽게 서술되어 있습니다. 2점이라는 낮은 평점 또한 서비스 실수 및 음식에 대한 실망감과 정확히 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Best Ramen in New York City.  Horrible waits, but I think overall, it's worth it if you really love ramen.  Akamura Modern is the ramen  to order.  Hirata Pork buns are a must.  I also like their kakuni.  Bottom Line: great food in a nice atmosphere.",
+      "true_label": 0,
+      "gnn_prob": 0.42655128240585327,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴('Akamura Modern', 'Hirata Pork buns')를 구체적으로 추천하고 있어 실제 방문 경험이 뚜렷하게 드러납니다. '끔찍한 대기 시간'이라는 단점을 언급하면서도 맛을 칭찬하는 점이 매우 자연스럽고 진정성 있는 일반 고객의 리뷰입니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "I absolutely adore this place. Shabby chic and so my style. Located inside the ABC plaza, the decor is stunning. White tables, white chairs, chandeliers everywhere, and even custom made plates. A girly girl's dream. The food matched the greatness of the decor. The Crab Toast (so good and very meaty), Organic Fried Chicken (full of flavor and so moist), Black Sea Bass (very citrusy), and Mashed Potatoes (light and fluffy) were all amazing. If this place is this good, I can't even begin to imagine how insane the original Jean George restaurant is...",
+      "true_label": 0,
+      "gnn_prob": 0.4053867757320404,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "인테리어(하얀 테이블, 샹들리에)와 주문한 메뉴(Crab Toast, Black Sea Bass 등)의 맛과 식감을 매우 구체적이고 감각적으로 묘사하고 있습니다. 실제 방문자의 생생한 경험이 담긴 자연스러운 리뷰이므로 정상으로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Enjoyed this soooo much, taste of brick oven pizza! Staff was amazing and had the best best root beer and Black Cherry cola!!! Best pizza ever!!",
+      "true_label": 0,
+      "gnn_prob": 0.5133929252624512,
+      "llm_pred": 0,
+      "llm_confidence": 85.0,
+      "llm_reasoning": "리뷰에 '화덕 피자(brick oven pizza)', '루트 비어', '블랙 체리 콜라' 등 구체적인 메뉴와 경험이 명시되어 있어 기계적인 복붙형 리뷰로 보기 어렵습니다. 다소 과장된 칭찬이 포함되어 있으나, 실제 고객의 생생하고 자연스러운 후기 특징을 보입니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "You come to Pat's and Geno's for the history more than the food quality. While they still argue over who was first, I'll let you be the judge as to whose tastes better. And since they are literally across the street from each other, I encourage you to do what we've always done and try them both for that real Philly experience. Besides, dinging either one of these places for taste would be like giving the Liberty Bell a bad rating because it has a crack in it and doesn't ring pure anymore. These places are historic institutions and the heart of some of Philly's heritage. With that said, I've been coming here since the 80's and for my money right now have a slight leaning towards Geno's. Here's my breakdown: Pat's: * dryer bread and meat * crunchy onions * cheaper wiz * harsher service Geno's: * juicy meat * carmelized onions * steamed roll * gooey cheese * friendlier staff While they are both institutions, I prefer to have that greasy, juicy flavor dripping off my cheesteak. A couple final recommendations before stepping up to the window: read the instructions and learn the lingo. It's rather simple and broken down into but three steps. And bring cash, they don't take plastic. This will definitely make your experience a more memorable one. Both of these places are famous for a reason and one of those \"must-see-stops\" on a tour of Philadelphia.",
+      "true_label": 0,
+      "gnn_prob": 0.4119791090488434,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "팻츠(Pat's)와 지노스(Geno's) 등 지역 명소에 대한 구체적인 배경지식과 빵의 식감, 양파 상태 등 실제 비교 경험이 상세히 담겨 있습니다. 맛에 대한 아쉬움을 역사적 가치로 상쇄한다는 명확한 주관적 기준을 제시하고 있어 인위적인 조작이 아닌 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "On my last trip to NY we needed a break and happened to be by here, so we popped in for a scotch at the bar to chill out. It felt good, so I made a mental note to come back. I didn't realize it was such a big deal - and I'm kind of glad - or I wouldn't have come back and had one of their burgers. We dropped in with no reservation on an overcast, muggy early afternoon and had a couple of pints and a burger - what a treat! Crispy little fries served like they should be so you can enjoy the entire burger dripping with delicious cheese, if you so desire, and still eat plenty of fries and beer. Two of us shared the burger and a salad and left feeling quite satisfied and a little buzzed - a successful afternoon!",
+      "true_label": 0,
+      "gnn_prob": 0.41222280263900757,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 방문 당시의 상황(흐린 날씨, 예약 없음)과 주문한 메뉴(스카치, 버거, 감자튀김, 샐러드) 등 실제 경험이 매우 구체적이고 자연스럽게 묘사되어 있습니다. 평점(4.0)과 긍정적인 내용이 잘 일치하며, 인위적인 홍보성 어투가 없어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Grab a square slice and a bench outside.  It's as Brooklyn as Brooklyn pizza gets.  It's a little tough to get to without a car, but if you have a ride, by all means, stop by.",
+      "true_label": 0,
+      "gnn_prob": 0.5979448556900024,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴(square slice)와 식사 환경(bench outside), 접근성(tough to get to without a car) 등 실제 방문 경험이 구체적으로 묘사되어 있습니다. 평점과 리뷰 내용이 일치하며 인위적인 홍보성 어투가 없는 자연스러운 리뷰입니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "This place is amazing. They have the best buns around. When we went in the fall they had duck buns, served with little pickled cucumbers and homemade sauce. Yeah I'll come to Milkbar again, but I don't see any need to come to Ssam Bar.",
+      "true_label": 0,
+      "gnn_prob": 0.5728538036346436,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "리뷰에 '오리 번', '절인 오이', '수제 소스' 등 실제 방문하지 않고는 작성하기 힘든 구체적인 메뉴 경험이 자연스럽게 묘사되어 있습니다. 연관 식당(Milkbar, Ssam Bar)을 비교하는 개인적인 감상도 포함되어 있어 인위적인 어뷰징 리뷰로 보기 어렵습니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "A Philadelphia tradition, Geno's Cheese Steak Sandwich. The Fresh Roll, Grilled Steak, Peppers & Onions. Eating on the street adds to the experience too. Pat's Cheese Steaks just across the street, must have both, careful choosing one over the other as your favorite, this could drive a wedge between your relationships.",
+      "true_label": 0,
+      "gnn_prob": 0.4660612940788269,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문한 메뉴의 구체적인 구성과 길거리에서 먹는 경험, 맞은편 경쟁 가게(Pat's)와의 유쾌한 비교 등 실제 방문객의 생생한 경험이 자연스럽게 담겨 있습니다. 평점과 내용이 일치하며 인위적인 홍보성 어투가 없어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "I'm surprised that \"hipster\" was an option to describe the ambience of this place. Although I saw a fair amount of facial hair and skinny jeans, the type of patrons this place attracts is pretty diverse. If Astoria had to choose a neighborhood haunt that described the people in our section of Queens, I think it would be this place. I don't know if it's because of the odd times I frequent this place but there's a great cross-section of people I encounter here. It's tucked away on a street just off of 30th Avenue, seemingly unassuming until you actually pass by and see the crowds inside. The times I've come here have been for happy hours or dinners, and their food is on point. The mixed drinks seem pretty innocuous until you leave the bar tripping over yourself and wondering what direction your apartment is. I'm a fan of their sweet tea... It's tasty but it does the job right! Ditto to what everyone is saying about the mac and cheese... Their burger is solid but in this burger-saturated world we live in, I really can't tell the difference anymore! This place is great for any kind of occasion: happy hours, dates, casual dinners, pre/post gaming... there's something for everyone. It's also fairly close to the 30th Avenue N/Q station, so my non-Astoria friends should have no reason to complain too much about being too far from home :)",
+      "true_label": 0,
+      "gnn_prob": 0.4033339321613312,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "'Astoria', '30th Avenue' 등 구체적인 지역명과 방문객들의 옷차림, 분위기에 대한 상세한 관찰이 포함되어 있어 실제 방문자의 자연스러운 경험담으로 보입니다. 평점 5점과 일치하게 음식과 음료에 대한 긍정적인 평가가 구체적으로 서술되어 있어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "No wait at 11:30 am.  Not sure why people are so crazy about this place.  I've had better pizza.",
+      "true_label": 0,
+      "gnn_prob": 0.48778778314590454,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시간(11:30 am)과 대기 여부 등 구체적인 경험이 명시되어 있으며, 피자 맛에 대한 실망감이 2.0이라는 낮은 평점과 자연스럽게 일치합니다. 인위적이거나 모호한 비난이 아닌 실제 고객의 주관적이고 솔직한 평가로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Excellent selection of local and regional beers, casual atmosphere, didn't try the food though. If you're a craft beer person this is a great place.",
+      "true_label": 0,
+      "gnn_prob": 0.4571602940559387,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "'음식은 먹어보지 않았다(didn't try the food though)'고 솔직하게 밝힌 점이 실제 방문객의 자연스러운 경험을 강하게 뒷받침합니다. 지역 맥주와 분위기 등 구체적인 요소를 언급하며 4점이라는 합리적인 평점을 부여했으므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "I always stop by here for some iced milk tea, the best in Chinatown period!",
+      "true_label": 0,
+      "gnn_prob": 0.4530927538871765,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "특정 메뉴('iced milk tea')와 지역('Chinatown')을 구체적으로 언급하여 실제 방문 경험이 잘 드러납니다. 5점 평점과 어울리는 자연스럽고 열정적인 어투이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "While in NYC, I just had to pop in here for a second dinner late at night just to try the Black Label Burger after I'd heard so much about it. We got here around 11pm and even though there were still plenty of people at the bar and restaurant, we were seated right away in one of the comfy red booths. Now comes the burger. The amount of non-black char they put on this Black Label Burger ($26) is actually pretty amazing considering it's not burnt but adds so much crunchiness to the outside of the burger it forms kind of a meat crust seal around the super juicy medium rare center of the thick hand cut patty. Overall, the quality of the beef and the preparation make the burger taste almost like a steakburger rather than a hamburger, and that is a complement of the highest order. I guess in hindsight since I'm paying about the same price as I would for a steakburger somewhere else, I should adjust the previous statement to say that my expectations had been more than solidly met, but not exceeded. If I had to choose between two of my favorite french style burgers on each coast, Chez Maman in Potrero Hill in SF or the Black Label Burger from Minetta Tavern, the Black Label Burger would win 7 times out 10. Guess I'll have to make it back to NYC more often...",
+      "true_label": 1,
+      "gnn_prob": 0.45596206188201904,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시간(밤 11시), 특정 메뉴 이름(Black Label Burger)과 가격($26), 패티의 식감 및 굽기 정도 등 실제 경험이 매우 구체적이고 자연스럽게 묘사되어 있습니다. 모호한 칭찬이나 인위적인 홍보성 어투가 전혀 발견되지 않아 정상 리뷰로 확신합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Cool local place in an even cooler old building. Burger is as good as people make it out to be (as long as you like blue cheese or roquefort) but what made it for me was the service. Bartender took the time to recommend a beer for me, and then council me on how to order my burger to best effect (and he was right on both counts). Only thing stopping me from five stars is the fries so many people brag about--Mine were soggy and lukewarm. Really need to turn up the heat on the fryer, or twice fry them or something. But I will be back!",
+      "true_label": 0,
+      "gnn_prob": 0.45552945137023926,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "블루치즈 버거, 바텐더의 맥주 추천, 눅눅한 감자튀김 등 실제 방문 경험이 매우 구체적이고 자연스럽게 서술되어 있습니다. 감자튀김에 대한 아쉬움으로 5점 대신 4점을 부여한 점이 리뷰 내용과 완벽히 일치하므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Just like breakfast in China - freshly made you tiao, soybean milk, tofu hua, and you can get the soy products with low sugar or no sugar. What a gem!",
+      "true_label": 0,
+      "gnn_prob": 0.43480175733566284,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 특정 메뉴(you tiao, tofu hua 등)와 당도 조절 옵션(low/no sugar) 등 실제 주문 경험이 매우 구체적으로 명시되어 있습니다. 평점과 내용이 자연스럽게 일치하며, 인위적인 복붙형 문체가 아닌 진정성 있는 고객의 감상으로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Such a wonderful dining experience! The service was so very attentive and polite. I was not wowed by the bread, but everything else made up for it. We ordered the duck terrine onion and pistachio marmalade. Very tasty! I would have this again. For the entrees, we each ordered different plates so I got to try several. Sea scallops baby beets and bacon - sooo good. The scallops had this delicious grilled taste, and the beets had a little yogurt. Yum! Stuffed meatball parsnip puree, onions and red wine - this was good, the meat was tasty, but I would try something new before ordering this again. Smoked kielbasa, fingerling potatoes, sauerkraut and grain mustard - this dish wasn't as good as I expected it to be. The sausage was memorable, if a bit lean. It was good, just not WOW good. Chicken, butternut squash, carrots and crosnes - this was surprisingly good. I thought it would be boring. I don't know what spices they used, but it was delicious! I'd definitely have this again. So if I had to rank them, I'd say 1. chicken 2. scallops 3. kielbasa and 4. meatball. In general, they were all delicious and satisfying :) For dessert, we had their ginger, cinnamon sour cream and milk chocolate coconut ice creams. They were paired with some little cookies. The milk chocolate coconut was my favorite. I'd order this again! Thank you Gramercy Tavern for being a restaurant that really cares :) We appreciate your down-to-earth treatment and look forward to returning again and again!",
+      "true_label": 1,
+      "gnn_prob": 0.42196083068847656,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주문한 여러 메뉴의 이름과 맛에 대한 구체적인 묘사가 포함되어 있으며, 무조건적인 칭찬이 아닌 아쉬웠던 점(빵, 소시지 등)까지 솔직하게 평가하고 있어 실제 방문자의 자연스러운 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "this place is delicious times ten. i had the akamaru modern ramen with no extra fixin's and couldn't stop 'til the last drop. the broth is so tasty. the only downside is that it's pretty pricey for ramen. ...not to mention that rude hostess.",
+      "true_label": 0,
+      "gnn_prob": 0.4112901985645294,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴('akamaru modern ramen')에 대한 구체적인 식사 경험이 포함되어 있으며, 맛에 대한 칭찬과 가격 및 서비스에 대한 불만이 자연스럽게 공존하여 실제 방문객의 리뷰로 판단됩니다. 긍정적인 맛 평가와 아쉬운 점이 혼합된 내용이 4.0이라는 평점과 모순 없이 잘 부합합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "Enjoyed the brunch and margaritas at el vez. However, I would save a dinner for a different  resturaunt.",
+      "true_label": 0,
+      "gnn_prob": 0.41593682765960693,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴(브런치, 마가리타)와 식당 이름(el vez)을 언급하며 구체적인 방문 경험을 서술하고 있습니다. 일부 만족하면서도 저녁 식사로는 다른 곳을 가겠다는 균형 잡힌 의견이 3.0 평점과 자연스럽게 일치하여 정상적인 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "If you can handle the chaos and crowds then you're in for a great deal.  I didn't see much that was over $3 on the entire menu.  We had the pork and cabbage dumplings plus a peking duck pancake.  Dumplings were moist and flavorful with a good sear.  Pancake had loads of duck and such a light and fluffy texture.  There is seating and they seem to have a pretty organized order and handoff area.   Great for a cheap lunch.",
+      "true_label": 0,
+      "gnn_prob": 0.5615233778953552,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '혼잡함(chaos and crowds)'이라는 현실적인 매장 분위기와 함께 주문한 메뉴(돼지고기 양배추 만두, 베이징 덕 팬케이크)의 맛과 식감이 매우 구체적으로 묘사되어 있습니다. 평점 4.0과 내용이 자연스럽게 일치하며, 실제 방문 경험이 뚜렷하게 드러나 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "When I think of Mamoun's, I'm transported back to the days when my friends and I would sneak into NYC, get drunk at the ripe old age of 17, and end our nights at Mamoun's on MacDougal. This place is an emblem of my adolescence. Now, many years later (and much more mature), I am still transported back to those days but enjoy their delicious falafel, wrapped in a warm pita bread with lettuce, hummus, tahini and hot sauce just as much. Whether you're visiting or a veteran of this city, you need to make it to this spot at least once (if not every other weekend).",
+      "true_label": 0,
+      "gnn_prob": 0.4809032082557678,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰 작성자의 구체적인 과거 경험과 특정 메뉴(팔라펠, 피타 브레드, 후무스 등)에 대한 상세한 묘사가 포함되어 있습니다. 인위적이거나 모호한 칭찬이 아닌, 실제 방문 경험이 자연스럽게 녹아있는 진정성 있는 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Soup dumplings. Soup dumplings. SOUP DUMPLINGS. This place is pretty famous for those. My friends and I must have ordered at least 24 of them. It's quite an interesting experience. You have to pick up each dumpling and place them on your spoon without bursting them open. Even the most experienced chopstick users can become faint-hearted at the sight of this task :P My friends and I had the time of our lives trying to grab these little suckers onto our places. The dumplings do not disappoint. Sticky, gooey, and filled with warm meat broth...something that is quite the quintessence of a lot of Chinese gourmet cooking. Honestly, I can't really remember what else we ordered since the soup dumplings so obviously prevailed the night. The soup inside the dumplings is very HOT. Bite a little of the edge and let the soup cool for a bit. Then gobble them down. The rest of the menu is pretty good for Shanghai cuisine, but not as mind-blowing as the soup dumplings. Also, they take reservations. We called half-an-hour before we were to arrive for a party of 10 and the host accommodated us immediately. The owner is SUPER nice and sweet! ...though that may have been because our party was all Chinese and we all spoke Chinese to our waiters...lol",
+      "true_label": 0,
+      "gnn_prob": 0.5949082970619202,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 딤섬을 터뜨리지 않고 숟가락에 얹는 과정이나 뜨거운 육즙 등 실제 식사 경험이 매우 구체적이고 자연스럽게 묘사되어 있습니다. 평점과 내용이 일치하며 인위적인 홍보나 복붙형 문체의 특징이 전혀 없습니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "The only thing that really irks me is the lack of cleanliness here. They have amazing pizza though. Even if you don't like the pizza, you must agree that there is no other like it!",
+      "true_label": 0,
+      "gnn_prob": 0.5656605958938599,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "위생 상태에 대한 구체적인 불만과 피자 맛에 대한 칭찬이 공존하여 실제 방문 경험이 매우 자연스럽게 드러납니다. 평점 4.0 역시 훌륭한 맛과 아쉬운 청결도의 균형을 타당하게 반영하고 있어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "A small restaurant (get reservation if possible) where the chef prepares the finest fresh fish dishes. Appears like the menu changes often and flavors and concepts are hand crafted by the chef. Service is OK and overall knowledgeable and pleasant. Price points are reasonable, but dishes are slightly under-sized. That night I indulged on a lobster salad appetizer. The lobster wasn't perfect but neither was it chewy. The seasoning was reasonable and the accompanying glaze was tasty. The salmon main course was fresh and was cooked to perfection. Nothing amazing or special, but solid. The chocolate dessert flour-less cake was excellent with a side of coconut ice cream. Breads were good overall. Remember its BYO for alcoholic beverages. I would recommend you try Little Fish!",
+      "true_label": 1,
+      "gnn_prob": 0.474418967962265,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 랍스터 샐러드, 연어, 초콜릿 케이크 등 구체적인 메뉴와 BYO(주류 반입) 같은 실질적인 팁이 포함되어 있어 실제 경험임이 분명합니다. 장점과 아쉬운 점을 균형 있게 서술한 점이 3.0이라는 중간 평점과 자연스럽게 일치합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "I went to Sidecar Bar last week for the first time and really enjoyed the experience there. Interesting beers on tap, great ambiance, and a really thoughtful and well executed menu. It's amazing how so many places can screw up something so simple as a burger and fries. Sidecar definitely gets it right. It's refreshing to see places like this popping up in this section of the city. The cornbread was my favorite. We had a great soundtrack to our meal too.  I will definitely be back!",
+      "true_label": 1,
+      "gnn_prob": 0.5092751383781433,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '수제 맥주(beers on tap)', '버거와 감자튀김', '콘브레드' 등 구체적인 메뉴와 방문 경험이 자연스럽게 묘사되어 있습니다. 평점(4.0)과 긍정적인 리뷰 내용이 잘 부합하며 인위적인 홍보성 어투가 보이지 않아 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "3.5 Stars I guess \"The\" thing to do is have Sunday Brunch in New York & while I'd love to say this place is good, it is, but it just didn't wow me.  We came on a Labor Day Sunday, waited almost 2 hours (should've totally used opentable.com), and had brunch.  Super packed and crowded but the waitress was friendly.  Our table of 4 tried: Benedict Jane, Lobster Benedict (not little pieces, but nice-sized chunks of lobster thank you), Benedict Johnny, and French Toast....each with a Complimentary Cocktail.   Food came out fairly quick and hot, but because my insides were eating themselves out by the time we ate and the food wasn't to-die for, I'm not sure about visiting quite so soon, just saying.",
+      "true_label": 0,
+      "gnn_prob": 0.5165228843688965,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "방문 시기(노동절 일요일), 긴 대기 시간, 주문한 구체적인 메뉴(랍스터 베네딕트 등)가 매우 상세히 묘사되어 있습니다. 무조건적인 칭찬이 아닌 아쉬운 점을 포함한 입체적인 평가를 내리고 있어 실제 방문자의 자연스러운 정상 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "The food was delicious ,service was excellent and ambiance was on point. The best thing about BB is the meat and poultry they offer to take home raw. I will be back soon",
+      "true_label": 0,
+      "gnn_prob": 0.5006335377693176,
+      "llm_pred": 0,
+      "llm_confidence": 90.0,
+      "llm_reasoning": "리뷰에서 '생고기와 가금류를 포장해 갈 수 있다'는 매장(BB)만의 구체적이고 독특한 특징을 언급하고 있습니다. 이는 단순 복붙이나 인위적인 홍보성 리뷰에서 보기 힘든 실제 방문 경험이 반영된 자연스러운 작성 패턴이므로 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "I was so excited to try this place for dinner but it was disappointing. They were out of most sides (read: mac & cheese!! so sad) and the chicken skin was tasty but it was lukewarm. The cauliflower was really good. The potatoes, very bland and mushy. Felt like I was eating the dregs of the day. It was obvious that everything was cooked at lunchtime & they didn't take care to keep it warm and fresh throughout the day. That said, I see the potential...maybe I'll try lunch here another time. Important: their website doesn't say so, but it's a BYOB. (Yay!)",
+      "true_label": 0,
+      "gnn_prob": 0.46855518221855164,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 맥앤치즈 품절, 미지근한 닭껍질, 훌륭한 콜리플라워 등 실제 방문하지 않고는 알기 어려운 매우 구체적인 메뉴 평가가 포함되어 있습니다. 평점(2.0)과 실망스러웠던 식사 경험이 자연스럽게 일치하며, BYOB 정보까지 제공하는 등 전형적인 실제 고객의 정상 리뷰입니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "After waiting 2.5 hrs in line, I got one of the slightly overcooked, burnt edges regular pies. It's ok though b/c that first slice of crunchy pie crust & fresh ingredients, tasted pretty one-of-a-kind. And this is after Dom ran out of basil. Still, how I wished to have been one of the lucky ones to have gotten the perfectly cooked non-burnt-edged pies... The waiting is a culture in itself. I made friends while in line...we formed bonds...seriously. So the waiting itself was actually kind of fun for me. There was one douche bag who cut the line to give his order, which Dom's son didn't seem to catch. Oh, and don't be one of those jerks who runs off with the pie without paying just 'cause Dom's son forgets to get the payment sometimes! These are masterfully made pieces of art that should get at least some compensation, at least to help with the cost of the imported goods. This is a recommended experience for any pizza lover at least once in your lifetime imo. I'm not sure I'll ever go back considering how long I had to wait & how little free time I tend to have. But I certainly don't regret having gone through this unique experience. Thanks Dom! :)",
+      "true_label": 0,
+      "gnn_prob": 0.5295984745025635,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "2.5시간의 대기, 약간 탄 피자, 'Dom'과 그의 아들에 대한 일화 등 실제 방문자만 알 수 있는 매우 구체적이고 생생한 경험이 담겨 있습니다. 아쉬운 점을 언급하면서도 맛과 분위기에 만족해 4.0점을 부여한 점이 자연스러워 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 3.0,
+      "text": "The fantastic The noodles: definitely authentic hand pulled awesomeness. Chewy, perfect! I tried the knife cut and the hand pulled. Tiny amount of meat, but it's nyc, can't expect something this cheap to have even a reasonable amount of meat. The not so fantastic The dumplings: doubt the skin is handmade because it doesn't have that chewy biteness to it. The price is totally cheap but so is purchasing a bag from the freezer of the nearest Asian grocery store. The dumplings from Prosperity are way better. I tried the stir fried version of their noodles, very good wok hei! Had a spoonful of a friend's beef stew. Definitely rich and very beefy, like a good pho broth, but since I don't like that fatty beef taste I will not be trying it again. edit (1/29/11): adding half a star for allowing the option of stir frying their noodles. Realised after trying Super Taste's noodles tonight that the way to keep your hand pulled / knife cut noodles chewy is by keeping them out of soup!",
+      "true_label": 0,
+      "gnn_prob": 0.4860120415687561,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 수타면, 웍헤이(wok hei), 지인의 소고기 스튜 등 직접 경험한 구체적인 디테일이 풍부하게 포함되어 있습니다. 장점과 단점을 명확히 비교 분석하는 내용이 3.0이라는 중립적인 평점과 완벽하게 일치하므로 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "One of the best pizzas I've ever had! We went here on a weeknight and not surprisingly had to wait about 45 minutes to get a table, but with some GREAT (foreign) people watching, the time just flew by!  HA! Inside it's very old school Italian looking, simple, smelled a little like wine and of course pizza.  You get the idea!  We each ended up ordering a local craft beer which were fabulous and then we shared a salad and a pizza topped with sauteed spinach and wild mushrooms.   The dressing on the salad was fantastic and all the ingredients in the salad itself were fresh and tasty.  And then came that pizza...that glorious pizza!  SUPER crisp, slightly charred crust, simple chunky (I think) tomato sauce, fresh mozz and great wild mushrooms and spinach.  The crust snapped when you folded it and just had an amazing chew!  So good!   The service was pretty no frills since they try to turn over tables as fast as possible, but it was by no means bad, in fact the beers were on the house since we were asked to switch tables after we were seated...so that was nice! =] I will DEFINITELY be back here when I return to NYC...hopefully in the near future!",
+      "true_label": 0,
+      "gnn_prob": 0.47568273544311523,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "대기 시간, 매장 내부의 냄새와 분위기, 주문한 메뉴(시금치와 야생 버섯 피자)와 식감(접었을 때 부러지는 크러스트) 등 실제 방문 경험이 매우 구체적이고 생생하게 묘사되어 있습니다. 인위적인 홍보성 멘트나 평점과의 모순이 전혀 없는 자연스러운 리뷰이므로 정상으로 판단합니다."
+    },
+    {
+      "rating": 2.0,
+      "text": "Geno's is definitely an interesting place, but it's a tourist attraction and not a place to eat a cheesesteak. If you want an actual cheesesteak find a pizza place. The cheese fries are good, but not really worth the price.",
+      "true_label": 0,
+      "gnn_prob": 0.5514432787895203,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 장소의 분위기(관광지)와 메뉴(치즈스테이크, 치즈 프라이)에 대한 구체적이고 개인적인 경험이 자연스럽게 서술되어 있습니다. 또한, 가격 대비 만족도가 낮다는 내용이 2.0이라는 낮은 평점과 논리적으로 일치하여 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "This bar and grill is located a block away from CCP main campus. Try the Salmon BLT. I learned it's only available seasonally. I come here relatively frequently for lunch. I love the bartender that usually there at this time. He automatically lets me know if the Salmon BLT if available that day, which I love. Lol. Service is good and pretty quick, esp since my lunch break is only for an hour. Haven't been here during happy hour or evening hours, so I can't give a rating for those hours and service.",
+      "true_label": 0,
+      "gnn_prob": 0.5447665452957153,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴(Salmon BLT)와 바텐더와의 개인적인 상호작용, 1시간의 점심시간 등 실제 경험이 매우 구체적이고 자연스럽게 묘사되어 있습니다. 또한 저녁 시간대는 방문하지 않아 평가할 수 없다는 솔직한 언급이 실제 방문객임을 강하게 뒷받침합니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "The food at El Vez exceeded expectations. The guacamole was good. The taco platter was excellent, especially the fish tacos. The drinks were above average, but not anything earth shattering. El Vez is a fun place, and it was packed. However; our table wasn't ready  until 20 minutes after our reservation. The service was OK, but I expect at lot better service with my overpriced mexican fusion. This was a great place to take a big group of people. I would definitely go again, but I would never go here on whim. Its just too overpriced.",
+      "true_label": 0,
+      "gnn_prob": 0.4257003664970398,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 'fish tacos', '예약 20분 후 안내' 등 실제 방문하지 않으면 알기 어려운 구체적인 경험이 상세히 포함되어 있습니다. 또한 음식에 대한 칭찬과 서비스 및 가격에 대한 비판이 자연스럽게 균형을 이루고 있어 인위적인 조작이나 홍보성 리뷰로 보기 어렵습니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Was the banging really worth it? YES! When is it ever not? I kid, I kid... Through the dank, little kitchen sans door you can see the noodles magically being created into tasty morsels to shove into your mouth. The restaurant is small, packed, inexpensive and will most likely have a wait when you come here after reading my review...but the noodles are FUH-NOM. When you leave here, you'll be thinking 2 things...1) That was so worth the wait 2) How the hell do they make those noodles?? I'd say 90% of the time while waiting for the food I was in tunnel vision watching the cook make the noodles from scratch.  It's quite intriguing...after all that hard banging in the rear I mean back, soft delicate noodles are created. A bowl is around $5, dumplings are around $4 and pan fried noodles range from $5-7. They also offer different types of hand pulled noodles: 1. Knife Peeled Noodle       2. Small Rice Noodles       3. Wide Hand Pulled Noodles       4. Chive Leaf Hand Pulled Noodles       5. Big Rice Noodles       6. Fat Hand Pulled Noodles       7. Normal Hand Pulled Noodles I had the knife peeled noodles in oxtail broth.  I did notice that they put A LOT and I mean A LOT of noodles in my soup...I would've liked more meat but for $5.50 beggars can't be choosers. Oh great, now I'm frickin hungry! Gah...",
+      "true_label": 0,
+      "gnn_prob": 0.5473253130912781,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "주방에서 수타면을 뽑는 과정, 식당의 분위기, 구체적인 메뉴 가격($4~$5) 등 실제 방문 경험이 매우 생생하게 묘사되어 있습니다. 유머러스하고 자연스러운 문체를 띠고 있어 기계적인 복붙이나 홍보성 어뷰징 리뷰가 아닌 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "If you want to get the famous sandwich, it's roasted pork with broccoli rabe. That's what they are known for. It gives the sandwich a horseradish taste, so if you hate horseradish do not get the rabe",
+      "true_label": 0,
+      "gnn_prob": 0.5997884273529053,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '로스트 포크와 브로콜리 라브'라는 구체적인 메뉴와 '홀스래디시 맛'이라는 상세한 미각적 경험이 포함되어 있습니다. 특정 맛을 싫어하는 사람에게 주의를 주는 등 실제 고객의 자연스럽고 유용한 조언이 담겨 있어 정상 리뷰로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "This is my favorite place to go & make up a meal to cook as I go. Fresh meats, breads,fruits & veggies and cheese galore. It's pretty much always busy so be ready for a crowd, but so worth it! A Philly treasure!",
+      "true_label": 0,
+      "gnn_prob": 0.446826696395874,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 신선한 고기, 빵, 과일 등 구체적인 품목과 '항상 붐빈다'는 실제 방문 경험이 자연스럽게 담겨 있습니다. 평점과 내용이 일치하며 인위적인 홍보성 어투가 아닌 진정성 있는 평가로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "Good pho at a great price! I usually go to Nam Phuong in South Philly but wanted to find a place closer to home My girlfriend and I had pho and shared a rice place and my boyfriend had the seafood hong kong style noodles. We were all very happy and very impressed by both the service and price! $30 for 3 people for dinner was not bad at all. The ambiance is not fancy at all so don't expect much. It has your typical vietnamese restaurant kind of ambiance. I'm definitely going to make my way back next time I need my Pho fix!",
+      "true_label": 0,
+      "gnn_prob": 0.5206698179244995,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "다른 지역의 특정 식당(Nam Phuong)을 언급하며 비교하고, 구체적인 주문 메뉴와 가격($30 for 3 people), 식당 분위기에 대한 솔직한 묘사가 포함되어 있어 실제 방문 경험이 뚜렷합니다. 평점 4.0과 내용의 일치도도 높아 정상적인 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "My husband and I went crazy over here!!! We had 15 dumplings within like 15 mins   Their fried pork dumpling are like heaven on earth!!! And the cheapest it can get anywhr!!! 4 for $1..... Say what!?!? Also had their steamed chicken dumplings but they were pretty okayish... I would have loved to hog on fried pork dumplings instead... They also had these sesame pancakes which many people had been ordering.... But we were too full for that... Perhaps the next time   Prosperity Dumpling u made my NY trip even more amazing!!!!",
+      "true_label": 0,
+      "gnn_prob": 0.5518240332603455,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰에 '4 for $1' 같은 구체적인 가격 정보와 특정 메뉴(군만두, 참깨 팬케이크)에 대한 상세한 관찰이 포함되어 있어 실제 경험이 뚜렷합니다. 또한 찐만두에 대해서는 그저 그랬다('pretty okayish')고 평가하여 4.0 평점과 완벽하게 부합하는 자연스럽고 균형 잡힌 리뷰입니다."
+    },
+    {
+      "rating": 4.0,
+      "text": "New Year's Day was a bit rough, but I wasn't going to miss starting a new year's tradition--brunch at Sanford's Restaurant with the girls. Once I managed to escape from bed and get my butt down to Astoria (way past the appropriate time for brunch) I was a-okay. The restaurant's Prix Fix menu was exactly what I needed to recharge after a girl's night out dancing. For just $14, you get your choice of a Mimosa, Champagne, Wine, Bloody Mary, Bellini or Srewdriver with one free refill, plus Coffee, Tea or Cocoa and an alcohol absorbing entree. Most of us went for the Mimosa and I'd say it was definitely a good choice. Fresh orange juice with a little bubbly is my favorite brunch staple. I'm not sure why I wanted to go healthy the morning after New Year's, but I wasn't disappointed by my Zucchini, Ricotta, Fresh Tomato & Pesto Frittata. Each bite was a surprise and full of fresh flavor that tasted straight from the farm. The creamy ricotta was my favorite part and its texture contrasted nicely with the egg. My guilty pleasure? The crispy, salty potato wedges dipped in ketchup. The reason we came to Sanford's was for its Peanut Butter & Banana Pancakes. Oh, my and gosh are the only three words to accurately describe this stack of flapjacks. Huge chunks of banana provided bursts of robust flavor amidst the peanut butter batter. My friend Samantha ordered her's with a side of whole wheat toast, but feel free to add any side you like. I was only able to sneak one bite of Libby's Blueberry Cinnamon Pecan French Toast before she devoured it. I don't think this dish needs any explanation. Its title pretty much speaks for itself--heavenly. At the end of the meal I was ready to scour the streets for an apartment and put the restaurant on my speed dial. You better believe I'm going to make this Queen's hangout a frequent Sunday breakfast spot when I become a permanent New Yorker this summer.",
+      "true_label": 0,
+      "gnn_prob": 0.5176790952682495,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "새해 첫날의 숙취와 친구들과의 모임 등 개인적인 상황이 매우 구체적이고 자연스럽게 서술되어 있습니다. 특정 메뉴의 가격($14)과 구성, 본인이 선택한 음료(Mimosa)에 대한 상세한 묘사가 포함되어 있어 실제 방문객의 진성 리뷰로 판단됩니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "Awesome place to go on a hot summer day and chill out with a beer or glass of wine and sample some excellent and interesting flavors. Great cheese and beer selection -- staff knows the menu well. I ate: 1) Delice de bourgogne cheese - AMAZING. Creamy and smooth with subtle mushroom flavor. 2) Piave Vecchio cheese - nutty and salty, like a mellow parmigiano 3) Beet + feta salad - Nice and refreshing. 4) Pistachio herb ricotta + lavender honey bruschetta - Very interesting flavors and textures. I drank: 1) Ommegang Hennepin (bottle) - solid saison 2) Samuel Smiths Oatmeal Stout (bottle) - good Service: Staff is very informative, attentive, and cool.",
+      "true_label": 0,
+      "gnn_prob": 0.438162624835968,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "리뷰 작성자가 자신이 먹고 마신 메뉴와 그 맛(예: 버섯 향이 나는 크리미한 치즈, 견과류 맛이 나는 짭짤한 치즈 등)을 매우 구체적이고 생생하게 묘사하고 있습니다. 평점과 내용이 일치하며, 실제 방문 경험이 묻어나는 자연스러운 리뷰이므로 정상으로 판단합니다."
+    },
+    {
+      "rating": 5.0,
+      "text": "I had the (crab) soup dumplings, absolutely delicious!  And cheap!  I'd eat this everyday if I could.  I don't care much for the vinegar sauce.",
+      "true_label": 0,
+      "gnn_prob": 0.5258923768997192,
+      "llm_pred": 0,
+      "llm_confidence": 95.0,
+      "llm_reasoning": "특정 메뉴(게살 소롱포)를 구체적으로 언급하고 있으며, 식초 소스에 대한 개인적인 아쉬움을 덧붙인 점이 실제 경험을 바탕으로 한 자연스러운 리뷰임을 강력히 시사합니다. 인위적인 홍보성이나 복붙형 문체와는 거리가 멀어 정상 리뷰로 판단합니다."
+    }
+  ]
+}

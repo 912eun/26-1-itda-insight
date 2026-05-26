@@ -1,0 +1,34 @@
+{
+    "exp_id": "D_RGCN_PACR_K5",
+    "model": "RGCN",
+    "pr_auc": 0.7899,
+    "roc_auc": 0.9172,
+    "macro_f1": 0.8505,
+    "precision": 0.772,
+    "recall": 0.731,
+    "opt_threshold": 0.45,
+    "best_epoch": 150,
+    "train_time_sec": 79.1,
+    "edge_count": 53182,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            4416,
+            207
+        ],
+        [
+            258,
+            701
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ],
+    "edge_setup": "R-U-R + ProductAligned-CR(k>=5)",
+    "relations": [
+        "rur",
+        "pacr_k5"
+    ],
+    "product_aligned_user_pairs_k5": 250
+}

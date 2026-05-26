@@ -1,0 +1,33 @@
+{
+    "exp_id": "D_RGCN_RUR",
+    "model": "RGCN",
+    "pr_auc": 0.775,
+    "roc_auc": 0.9136,
+    "macro_f1": 0.8393,
+    "precision": 0.7799,
+    "recall": 0.6872,
+    "opt_threshold": 0.82,
+    "best_epoch": 150,
+    "train_time_sec": 46.5,
+    "edge_count": 50602,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            4437,
+            186
+        ],
+        [
+            300,
+            659
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ],
+    "edge_setup": "R-U-R only",
+    "relations": [
+        "rur"
+    ],
+    "product_aligned_user_pairs_k5": 250
+}
