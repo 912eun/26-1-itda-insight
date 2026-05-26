@@ -1,0 +1,28 @@
+{
+    "exp_id": "TFIDF_META",
+    "exp_desc": "R-U-R + TF-IDF+SVD 128d + 메타 13d = 141d",
+    "pr_auc": 0.772,
+    "roc_auc": 0.9139,
+    "macro_f1": 0.8276,
+    "precision": 0.7265,
+    "recall": 0.7007,
+    "opt_threshold": 0.65,
+    "best_epoch": 145,
+    "train_time_sec": 6.8,
+    "edge_count": 50602,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            4370,
+            253
+        ],
+        [
+            287,
+            672
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ]
+}

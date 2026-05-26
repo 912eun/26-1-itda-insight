@@ -1,0 +1,28 @@
+{
+    "exp_id": "GEMINI_ONLY",
+    "exp_desc": "R-U-R + Gemini 3072d (메타 제외)",
+    "pr_auc": 0.814,
+    "roc_auc": 0.9231,
+    "macro_f1": 0.8627,
+    "precision": 0.788,
+    "recall": 0.756,
+    "opt_threshold": 0.52,
+    "best_epoch": 150,
+    "train_time_sec": 48.2,
+    "edge_count": 50602,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            4428,
+            195
+        ],
+        [
+            234,
+            725
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ]
+}

@@ -1,0 +1,143 @@
+{
+  "abl_1_rur": {
+    "label": "RUR",
+    "edge_types": [
+      0
+    ],
+    "edge_count": 45286,
+    "best_epoch": 32,
+    "training_time_s": 4.791465997695923,
+    "pr_auc": 0.3307075868159223,
+    "macro_f1": 0.6330039409353512,
+    "accuracy": 0.8329218106995885,
+    "precision": 0.3188105117565698,
+    "recall": 0.41909090909090907,
+    "f1_fraud": 0.36213668499607227,
+    "roc_auc": 0.7885974477958235,
+    "optimal_threshold": 0.7000000000000002,
+    "confusion_matrix": [
+      [
+        7635,
+        985
+      ],
+      [
+        639,
+        461
+      ]
+    ]
+  },
+  "abl_2_rur_textsim": {
+    "label": "RUR+TextSim",
+    "edge_types": [
+      0,
+      1
+    ],
+    "edge_count": 48370,
+    "best_epoch": 28,
+    "training_time_s": 4.286879062652588,
+    "pr_auc": 0.32473009651293894,
+    "macro_f1": 0.6339717767763611,
+    "accuracy": 0.8300411522633745,
+    "precision": 0.31673306772908366,
+    "recall": 0.43363636363636365,
+    "f1_fraud": 0.36607828089025324,
+    "roc_auc": 0.7859216937354989,
+    "optimal_threshold": 0.7000000000000002,
+    "confusion_matrix": [
+      [
+        7591,
+        1029
+      ],
+      [
+        623,
+        477
+      ]
+    ]
+  },
+  "abl_3_rur_burst": {
+    "label": "RUR+Burst",
+    "edge_types": [
+      0,
+      2
+    ],
+    "edge_count": 151966,
+    "best_epoch": 20,
+    "training_time_s": 5.2975122928619385,
+    "pr_auc": 0.31109764666232226,
+    "macro_f1": 0.6301229505781716,
+    "accuracy": 0.8505144032921811,
+    "precision": 0.341987466427932,
+    "recall": 0.3472727272727273,
+    "f1_fraud": 0.34460983310780335,
+    "roc_auc": 0.7718192364480068,
+    "optimal_threshold": 0.7500000000000002,
+    "confusion_matrix": [
+      [
+        7885,
+        735
+      ],
+      [
+        718,
+        382
+      ]
+    ]
+  },
+  "abl_4_rur_deviation": {
+    "label": "RUR+Deviation",
+    "edge_types": [
+      0,
+      3
+    ],
+    "edge_count": 351760,
+    "best_epoch": 21,
+    "training_time_s": 8.50304102897644,
+    "pr_auc": 0.3374685353147933,
+    "macro_f1": 0.6331820942153593,
+    "accuracy": 0.8461934156378601,
+    "precision": 0.3371805441055235,
+    "recall": 0.3718181818181818,
+    "f1_fraud": 0.35365326415910076,
+    "roc_auc": 0.7859473739717359,
+    "optimal_threshold": 0.7500000000000002,
+    "confusion_matrix": [
+      [
+        7816,
+        804
+      ],
+      [
+        691,
+        409
+      ]
+    ]
+  },
+  "abl_5_all": {
+    "label": "RUR+TextSim+Burst+Deviation",
+    "edge_types": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "edge_count": 461524,
+    "best_epoch": 20,
+    "training_time_s": 10.750645160675049,
+    "pr_auc": 0.3122840829993745,
+    "macro_f1": 0.6262289509931493,
+    "accuracy": 0.8101851851851852,
+    "precision": 0.29317046085508053,
+    "recall": 0.48,
+    "f1_fraud": 0.3640124095139607,
+    "roc_auc": 0.7725683400126557,
+    "optimal_threshold": 0.7000000000000002,
+    "confusion_matrix": [
+      [
+        7347,
+        1273
+      ],
+      [
+        572,
+        528
+      ]
+    ]
+  }
+}

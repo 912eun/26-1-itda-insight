@@ -1,0 +1,172 @@
+{
+    "experiments": [
+        {
+            "exp_id": "GCN_D0",
+            "exp_desc": "GCN | R-U-R only (Baseline)",
+            "pr_auc": 0.8153,
+            "roc_auc": 0.924,
+            "macro_f1": 0.886,
+            "precision": 0.8343,
+            "recall": 0.7873,
+            "opt_threshold": 0.82,
+            "best_epoch": 145,
+            "train_time_sec": 11.5,
+            "edge_count": 50602,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4473,
+                    150
+                ],
+                [
+                    204,
+                    755
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        },
+        {
+            "exp_id": "GCN_D1",
+            "exp_desc": "GCN | R-U-R + TextSim(≥0.85)",
+            "pr_auc": 0.6299,
+            "roc_auc": 0.8364,
+            "macro_f1": 0.768,
+            "precision": 0.6717,
+            "recall": 0.5568,
+            "opt_threshold": 0.72,
+            "best_epoch": 135,
+            "train_time_sec": 78.6,
+            "edge_count": 1089796,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4362,
+                    261
+                ],
+                [
+                    425,
+                    534
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        },
+        {
+            "exp_id": "GCN_D2",
+            "exp_desc": "GCN | R-U-R + Burst(7d)",
+            "pr_auc": 0.6616,
+            "roc_auc": 0.8785,
+            "macro_f1": 0.7745,
+            "precision": 0.6193,
+            "recall": 0.6361,
+            "opt_threshold": 0.7,
+            "best_epoch": 140,
+            "train_time_sec": 19.0,
+            "edge_count": 140476,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4248,
+                    375
+                ],
+                [
+                    349,
+                    610
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        },
+        {
+            "exp_id": "GCN_D3",
+            "exp_desc": "GCN | R-U-R + Deviation(top20%)",
+            "pr_auc": 0.7169,
+            "roc_auc": 0.8953,
+            "macro_f1": 0.8022,
+            "precision": 0.6791,
+            "recall": 0.6642,
+            "opt_threshold": 0.66,
+            "best_epoch": 130,
+            "train_time_sec": 64.9,
+            "edge_count": 703556,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4322,
+                    301
+                ],
+                [
+                    322,
+                    637
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        },
+        {
+            "exp_id": "GCN_D5",
+            "exp_desc": "GCN | R-U-R + Co-reviewer(k≥4)",
+            "pr_auc": 0.7922,
+            "roc_auc": 0.9181,
+            "macro_f1": 0.8656,
+            "precision": 0.8205,
+            "recall": 0.7341,
+            "opt_threshold": 0.85,
+            "best_epoch": 120,
+            "train_time_sec": 27.6,
+            "edge_count": 143934,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4469,
+                    154
+                ],
+                [
+                    255,
+                    704
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        },
+        {
+            "exp_id": "GCN_D6k5",
+            "exp_desc": "GCN | R-U-R + ProductAligned-CoReviewer(k≥5)",
+            "pr_auc": 0.7962,
+            "roc_auc": 0.9242,
+            "macro_f1": 0.887,
+            "precision": 0.8511,
+            "recall": 0.7748,
+            "opt_threshold": 0.88,
+            "best_epoch": 140,
+            "train_time_sec": 19.7,
+            "edge_count": 53182,
+            "n_nodes": 27907,
+            "confusion_matrix": [
+                [
+                    4493,
+                    130
+                ],
+                [
+                    216,
+                    743
+                ]
+            ],
+            "class_weights": [
+                0.6037,
+                2.9116
+            ]
+        }
+    ]
+}
