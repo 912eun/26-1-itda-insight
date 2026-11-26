@@ -1,210 +1,107 @@
-# GRAPE: 그래프 신경망 기반 조직적 어뷰징 네트워크 탐지
+# GRAPE · 조직적 리뷰 조작 탐지
 
 **Graph-based Review Abusing Pattern Extractor**
 
-[![Python Version](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=flat&logo=PyTorch&logoColor=white)](https://pytorch.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)](https://abusing-dashboard-oursight.streamlit.app/)
-[![Dashboard](https://img.shields.io/badge/Live%20Dashboard-바로%20보기-brightgreen?style=flat)](https://abusing-dashboard-oursight.streamlit.app/)
+리뷰의 문장뿐 아니라 **누가, 어떤 상품에, 언제 함께 리뷰를 남겼는지**를 분석하는 그래프 신경망 프로젝트입니다. 의심 리뷰를 찾는 모델에서 나아가, 연결 관계와 판정 근거를 운영자가 확인할 수 있는 대시보드까지 구성했습니다.
 
-**Team Oursight** — 안가은 · 김지윤 · 손영현 · 신영은 | INSIGHT 학술제 **🏆 1등**
+팀 Oursight · 경영데이터사이언스학회 INSIGHT 학술제 1등  
+안가은 · 김지윤 · 손영현 · 신영은  
+Python · PyTorch Geometric · GraphSAGE · GNNExplainer · Streamlit
 
----
+[대시보드](https://abusing-dashboard-oursight.streamlit.app/) · [분석·발표 자료](docs/최종%20발표/) · [실험 기록](docs/implementation_logs/)
 
-## 개요
+## 01. 문제
 
-YelpZip 데이터셋에서 조직적 사기 리뷰 캠페인 네트워크를 탐지하는 GNN 기반 파이프라인입니다.
-사기 리뷰의 본질은 텍스트 품질이 아닌 **관계망의 문제**라는 가설 아래, Co-review Biclique 서브그래프 위에서 GraphSAGE로 조직적 행동 패턴을 직접 탐지합니다.
+조작 리뷰는 자연스러운 문장으로 작성될 수 있습니다. 반면 여러 계정이 같은 상품 묶음에 짧은 기간 동안 리뷰를 남기는 행동은 관계망에 흔적을 남깁니다. 이 프로젝트는 개별 문장 분류에 **공동 리뷰 관계와 시간 패턴**을 결합합니다.
 
-### 최종 성능 (Test set 기준)
+데이터는 YelpZip의 리뷰 608,458건, 사용자 260,239명, 상품 5,044개입니다. 데이터의 라벨은 Yelp 추천 여부에 기반한 대리 지표이며, 실제 부정행위를 확정한 법적·수동 판정과는 다릅니다.
 
-| PR-AUC | Macro F1 | ROC-AUC | Precision | Recall |
-|:------:|:--------:|:-------:|:---------:|:------:|
-| **0.8539** | **0.8860** | **0.9393** | 0.8281 | 0.7935 |
+## 02. 탐지 흐름
 
----
+![GRAPE의 후보 추출·그래프 모델·설명과 검토 흐름](docs/images/grape-architecture.svg)
 
-## 핵심 설계
+### 후보 추출과 관계 설계
 
-### 1. 서브그래프 샘플링: Co-review Biclique + Campaign Window
+사용자–상품 이분 그래프에서 공통 리뷰어가 있는 상품군을 찾고, 30일 이내 여러 상품에 리뷰를 남긴 패턴을 모았습니다. 라벨로 캠페인 후보를 고르지 않도록 구성하고, 구분하기 어려운 정상 리뷰도 포함했습니다.
 
-전체 608,458건의 리뷰에서 라벨 없이 조직적 패턴만으로 서브그래프를 추출합니다.
+| 관계 | 연결 방식 | 선택 |
+|---|---|---|
+| R-U-R | 같은 사용자가 작성한 리뷰끼리 연결 | 기본 관계 · 50,602개 엣지 |
+| PACR | 5개 이상 상품을 함께 리뷰한 서로 다른 사용자의 리뷰 연결 | 조직적 행동을 보완 · 2,580개 엣지 |
+| 상품·시기·별점 관계 | 같은 상품, 같은 달 또는 별점으로 연결 | 성능·메모리 비용을 비교한 뒤 제외 |
+| TextSim·Burst·Deviation | 문장 유사도, 집중 작성, 별점 편차 연결 | 엣지가 늘어도 성능이 좋아지지 않아 최종 구성에서 제외 |
 
-1. 전체 유저-상품 이분 그래프에서 상품 간 Jaccard 유사도 계산 (threshold=0.05, min_shared_users=3)
-2. Connected Components로 상위 30개 클러스터(421개 상품) 탐지
-3. Campaign Window(30일 이내, 2개 이상 상품)로 조직적 리뷰어 추출
-4. Hard negative(2~4점 정상 리뷰) 10% 혼합
+### 모델과 설명
 
-**최종 서브그래프:** 27,907 노드 / 사기 비율 17.17% / 조직적 리뷰어 10,193명(81.2%)
+![GRAPE의 특징·관계 입력, GraphSAGE 계층과 설명 모듈](docs/images/grape-model.svg)
 
-### 2. 그래프 엣지 설계
+리뷰별 입력은 텍스트 임베딩 3,072차원, 메타 정보 6차원, 집계 정보 7차원입니다. 집계 통계는 학습 집합을 기준으로 계산하고, 사용자·상품 ID 자체를 암기하는 입력은 제외했습니다.
 
-| Relation | 정의 | 엣지 수 | FF ratio | Homophily |
-|----------|------|:-------:|:--------:|:---------:|
-| **R-U-R** (기본, 채택) | 같은 유저의 리뷰끼리 | 50,602 | 17.0% (5.8x) | 98.2% |
-| **PACR** (Custom, 채택) | 5개 이상 상품을 함께 리뷰한 서로 다른 유저 | 2,580 | — | — |
-| R-T-R | 같은 상품 + 같은 달 | 175,456 | 7.8% | 70.6% |
-| R-S-R | 같은 상품 + 같은 별점 | 3,468,690 | 2.9% | 74.6% |
+최종 모델은 **3층 GraphSAGE, 은닉 차원 128, dropout 0.5**입니다. 학습률 0.005로 200 epoch 학습하며, 분류 임계값 0.71은 검증 집합의 Macro F1을 기준으로 선택했습니다.
 
-**채택 근거:** R-T-R은 PR-AUC 0.3859로 R-U-R의 절반에 불과, R-S-R은 OOM 발생 및 FF ratio 기준선 미달. TextSim/Burst/Deviation은 과도한 엣지 증가로 오히려 성능 하락.
+GNNExplainer는 의심 확률 상위 50개 리뷰의 기여 엣지를 추출합니다. 대시보드는 이를 원문·주변 네트워크와 함께 보여주어 검토를 돕습니다. 모델의 출력은 자동 삭제·차단의 확정 판정이 아닙니다.
 
-### 3. 노드 피처 (총 3,085d)
+## 03. 실험 결과
 
-| 그룹 | 차원 | 설명 |
-|------|:----:|------|
-| Gemini embedding-2 | 3,072d | 리뷰 원문 → dense vector (의미·맥락·감정 반영) |
-| 메타 피처 | 6d | rating, review_length, word_count, month, dow, is_extreme_rating |
-| 집계 피처 | 7d | prod_avg_rating, prod_unique_users, prod_review_count, user_review_count, rating_deviation, same_day_prod_count, suspicion_score |
+![관계 추가와 하이퍼파라미터 조정에 따른 PR-AUC 비교](docs/images/grape-results.svg)
 
-집계 피처는 train mask 기준 산출 후 전체 노드에 적용 (data leakage 방지).
+*동일 프로젝트 내 실험 비교입니다. 마지막 단계는 관계 구성뿐 아니라 하이퍼파라미터도 조정했으므로, 향상분 전체를 PACR의 효과로 해석하지 않습니다.*
 
-### 4. 최종 모델: GraphSAGE
+| 시험 집합 지표 | 결과 |
+|---|---:|
+| PR-AUC | 0.8539 |
+| Macro F1 | 0.8860 |
+| ROC-AUC | 0.9393 |
+| Precision / Recall | 0.8281 / 0.7935 |
 
-```
-hidden=128 · layers=3 · dropout=0.5
-lr=0.005 · epochs=200 · D6k5 엣지 (R-U-R + PACR k≥5)
-threshold=0.71 (valid Macro F1 최대화)
-```
+시험 집합 5,582건의 판정 분포는 다음과 같습니다.
 
-GNNExplainer를 통해 사기 확률 상위 50개 노드의 판정 근거 엣지를 추출하며, R-U-R 엣지가 사기 판정의 핵심 기여 신호로 일관되게 식별됩니다.
+| 실제 라벨 \ 예측 | 정상 | 의심 |
+|---|---:|---:|
+| 정상 | 4,465 | 158 |
+| 의심 | 198 | 761 |
 
----
+핵심은 관계를 많이 추가하는 것보다 **행동 가설에 맞는 연결을 선택하는 것**이었습니다. 단순 텍스트 유사도나 밀집 연결은 오히려 잡음을 늘렸습니다.
 
-## 디렉터리 구조
+## 04. 운영 화면과 한계
 
-```text
-itda/
-│
-├── data/                          # 원본 및 가공 데이터 (Git 제외)
-│
-├── outputs/
-│   └── metrics/                   # 실험별 지표 JSON (Git 포함)
-│
-├── notebooks/
-│   ├── 00_data_pipeline.ipynb     # 공통 전처리·샘플링·split·인덱싱
-│   └── experiments/               # 팀원별 개별 실험 노트북
-│
-├── src/
-│   ├── sample_subgraph.py         # Co-review Biclique + Campaign Window 샘플링
-│   ├── extract_gemini_embeddings.py  # Gemini embedding-2 추출
-│   ├── train_hybrid.py            # GraphSAGE 학습 메인
-│   ├── train_hybrid_rur.py        # R-U-R baseline 학습
-│   ├── train_coreview.py          # Co-review 기반 학습
-│   ├── evaluate_baselines.py      # PR-AUC, Macro F1 평가
-│   ├── run_d_experiments.py       # D-series (엣지 ablation) 실험 runner
-│   ├── run_gcn_compare.py         # GCN/RGCN 비교 실험
-│   ├── run_tuning.py              # 하이퍼파라미터 탐색
-│   ├── visualize_best_model.py    # t-SNE 임베딩 시각화
-│   ├── llm_judge.py               # LLM 기반 리뷰 판별 (보조)
-│   ├── relation_extractor.py      # Relation 후보 추출
-│   ├── compute_ff_ratio.py        # FF ratio / Homophily 계산
-│   └── eda_organized_fraud_viz.py # EDA 시각화
-│
-└── docs/
-    ├── 최종 발표/                 # 최종 발표 자료 및 분석 보고서
-    ├── implementation_logs/       # 실험 진행 로그 및 PR 기록
-    ├── experiments_plan.md        # 실험 계획
-    └── guidelines/                # 대회 가이드라인
-```
+대시보드는 전체 현황, 리뷰 검토, 사용자 검토, 식당별 점검으로 구성됩니다. 의심 확률과 함께 기여 관계·원문·집중 작성 시점을 확인할 수 있습니다.
 
----
+- 현재 결과는 Yelp 음식점 리뷰의 표본 그래프에 대한 실험입니다. 다른 플랫폼이나 처음 보는 사용자에 대한 일반화는 별도 검증이 필요합니다.
+- 설명은 상위 후보를 대상으로 미리 계산합니다. 모든 리뷰의 실시간 설명 서비스를 구현한 범위는 아닙니다.
+- 추천 여부를 대리 라벨로 사용하므로, 운영 조치에는 사람의 확인이 필요합니다.
 
-## 환경 설정
-
-의존성 관리는 `conda` 환경을 권장합니다 (Python 3.10 추천).
+## 05. 실행
 
 ```bash
-# 저장소 클론
-git clone <repository-url>
-cd itda
-
-# 가상환경 생성 및 활성화
+git clone --branch develop https://github.com/912eun/26-1-itda-insight.git
+cd 26-1-itda-insight
 conda env create -f environment.yml
 conda activate gnn_abuse_env
-
-# 환경 변수 설정 (Gemini API 키 필요)
-cp .env.example .env
-# .env 파일에 GEMINI_API_KEY 입력
-```
-
----
-
-## 실행 흐름
-
-### Step 1. 공통 데이터 파이프라인
-
-```bash
 jupyter notebook notebooks/00_data_pipeline.ipynb
 ```
 
-- 원본 `yelpzip.csv` 로드 → Label 변환 (−1→1, 1→0) → Co-review Biclique 샘플링 → Stratified Split (64/16/20) → 집계 피처 생성
-
-### Step 2. Gemini 임베딩 추출
+원본 데이터와 임베딩 등 대용량 산출물은 별도로 준비해야 합니다. 공통 노트북에서 데이터 경로와 전처리 결과를 확인한 뒤, 임베딩 추출과 관계 비교 실험을 실행합니다.
 
 ```bash
+# Gemini 인증 정보를 로컬 환경에 설정한 뒤 실행
 python src/extract_gemini_embeddings.py
+
+# data/subgraph_coreview.csv, data/gemini_emb_coreview.npy 필요
+python src/run_d_experiments.py
+python src/run_tuning.py
 ```
 
-### Step 3. 모델 학습 (최종 설정)
+실험별 입력·출력은 [실험 계획](docs/experiments_plan.md)과 [설명·시각화 작업 흐름](gnn_explain/track_B_workflow_v2.md)을 따릅니다. 대시보드는 위의 배포 링크로 확인할 수 있으며, 이 브랜치에는 루트 `app.py`가 포함되어 있지 않습니다.
 
-```bash
-python src/train_hybrid.py \
-  --hidden 128 --layers 3 --dropout 0.5 \
-  --lr 0.005 --epochs 200 --edge_type D6k5
-```
+## 06. 코드와 자료
 
-### Step 4. 실험 재현 (엣지 ablation)
-
-```bash
-python src/run_d_experiments.py   # D-0 ~ D-6k5 전체 실험
-python src/run_gcn_compare.py     # GraphSAGE / GCN / RGCN 비교
-```
-
-### Step 5. Streamlit 대시보드
-
-**배포된 대시보드 바로 보기:** [abusing-dashboard-oursight.streamlit.app](https://abusing-dashboard-oursight.streamlit.app/)
-
-로컬 실행:
-```bash
-streamlit run app.py
-```
-
-대시보드는 4개 탭으로 구성됩니다:
-- **홈**: KPI 현황, 미조치 고위험 리뷰·유저 Top3, 월별 추이, 정상/사기 네트워크 병렬 비교
-- **트랙 1 (리뷰 삭제)**: 임계값 슬라이더 · 판정 근거 패널(1-hop 네트워크 · GNNExplainer 기여 엣지 · 확률 게이지 · 원문)
-- **트랙 2 (유저 차단)**: 사기 의심 리뷰 2건 이상 유저 목록 · 개별 판정 근거
-- **식당별 점검**: 사기 패턴 유형 분류 · co-bursting 시각화
-
----
-
-## 데이터 다운로드
-
-용량 문제로 원본 데이터는 포함되지 않습니다.
-
-1. YelpZip 데이터셋(`yelpzip.csv`)을 다운로드합니다.
-2. `data/` 폴더에 위치시킵니다.
-3. `notebooks/00_data_pipeline.ipynb`를 실행하면 이후 파이프라인에 필요한 파일이 자동 생성됩니다.
-
----
-
-## 주요 실험 결과 요약
-
-| 실험 | Edge 구성 | PR-AUC | Macro F1 |
-|------|-----------|:------:|:--------:|
-| D-0 Baseline | R-U-R only | 0.7976 | 0.8625 |
-| D-6k5 | R-U-R + PACR(k≥5) | 0.8049 | 0.8575 |
-| + 하이퍼파라미터 튜닝 | hidden=128, 3-layer, lr=0.005 | 0.8539 | 0.8860 |
-| GCN (R-U-R + PACR) | — | 0.8135 | 0.8877 |
-| RGCN (R-U-R only) | — | 0.7895 | 0.8496 |
-
-피처 ablation: Gemini(3072d) + meta(6d) + agg(7d) = **3,085d** 조합이 전 설정 중 최고 PR-AUC (0.8539).
-
----
-
-## 최종 제출물
-
-| 파일 | 설명 |
-|------|------|
-| `docs/최종 발표/서강대학교_Oursight_발표.pdf` | 최종 발표 슬라이드 |
-| `docs/최종 발표/서강대학교_Oursight_분석보고서.pdf` | 분석 보고서 |
-| `docs/최종 발표/서강대학교_Oursight_시각화요약보고서.pdf` | GNNExplainer + 대시보드 보고서 |
+| 경로 | 내용 |
+|---|---|
+| `notebooks/00_data_pipeline.ipynb` | 공통 전처리·표본 추출·분할 |
+| `src/sample_subgraph.py` | 공동 리뷰 패턴 추출 |
+| `src/extract_gemini_embeddings.py` | 리뷰 임베딩 생성 |
+| `src/run_d_experiments.py`, `src/run_tuning.py` | 관계 비교·모델 조정 |
+| `notebooks/experiments/` | GAT·RGCN·GraphSAGE 및 특징 비교 |
+| `gnn_explain/` | 추론 결과·설명 엣지·네트워크·운영 검토 자료 생성 |
+| `docs/` | 설계, 실험 기록, 최종 발표·분석 자료 |
