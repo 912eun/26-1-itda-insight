@@ -1,0 +1,28 @@
+{
+    "exp_id": "D2",
+    "exp_desc": "R-U-R + Burst(7d)",
+    "pr_auc": 0.5884,
+    "roc_auc": 0.8382,
+    "macro_f1": 0.7461,
+    "precision": 0.5799,
+    "recall": 0.5787,
+    "opt_threshold": 0.63,
+    "best_epoch": 115,
+    "train_time_sec": 76.1,
+    "edge_count": 140476,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            4221,
+            402
+        ],
+        [
+            404,
+            555
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ]
+}

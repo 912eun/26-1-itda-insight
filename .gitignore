@@ -27,17 +27,11 @@ share/python-wheels/
 MANIFEST
 
 # Data files (Exclude raw and processed data to avoid large commits)
+data/*
 data/raw/*
-data/interim/*
-data/processed/*
-data/splits/*
-data/mappings/*
-!data/**/.gitkeep
 *.csv
 *.zip
-*.npz
 *.pkl
-*.pt
 
 # Environments
 .env
@@ -64,6 +58,8 @@ venv.bak/
 # Outputs (Figures, tables, reports, models)
 outputs/*
 !outputs/.gitkeep
+!outputs/metrics/
+!outputs/metrics/*.json
 
 # Logs
 logs/

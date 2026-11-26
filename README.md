@@ -1,113 +1,110 @@
-# 🕵️ YelpZip GNN: 조직적 어뷰징 리뷰 탐지 프로젝트
+# GRAPE · 조직적 리뷰 조작 탐지
 
-[![Python Version](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=flat&logo=PyTorch&logoColor=white)](https://pytorch.org/)
+[![Python 3.9 | 3.10 | 3.11](https://img.shields.io/badge/Python-3.9%20%7C%203.10%20%7C%203.11-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![PyG](https://img.shields.io/badge/PyG-3C2179?style=flat&logo=pyg&logoColor=white)](https://pyg.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)](https://streamlit.io/)
 
-**YelpZip GNN 프로젝트는 리뷰 단위 그래프에서 조직적 어뷰징을 탐지하기 위해, 대회 가이드라인에 맞춘 서브그래프 샘플링, Label 변환, Relation 설계, GNN 학습, 설명가능한 시각화를 하나의 파이프라인으로 묶은 종합 연구 레포지토리입니다.**
+Graph-based Review Abusing Pattern Extractor
 
----
+리뷰의 문장뿐 아니라 누가, 어떤 상품에, 언제 함께 리뷰를 남겼는지를 분석하는 그래프 신경망 프로젝트입니다. 의심 리뷰를 찾는 모델에서 나아가, 연결 관계와 판정 근거를 운영자가 확인할 수 있는 대시보드까지 구성했습니다.
 
-## 🎯 핵심 과제 및 제약 사항
+안가은 · 김지윤 · 손영현 · 신영은  
 
-이 프로젝트는 대회 가이드라인을 엄격히 준수하여 설계되었습니다.
+[대시보드](https://abusing-dashboard-oursight.streamlit.app/) · [분석·발표 자료](docs/최종%20발표/) · [실험 기록](docs/implementation_logs/)
 
-- **노드 (Node):** 리뷰 단위로 고정
-- **엣지 (Edge):** 기본 Relation 1개 이상 + **Custom Relation 1개 이상** 반드시 포함
-- **파이프라인 순서:** 밀도 중심의 **샘플링을 진행한 후 분할(Split)** 수행
-- **Label 변환:** 사기(Fake) = `1`, 정상(Real) = `0`
-- **평가 지표:** `PR-AUC`, `Macro F1`
-- **최종 산출물:** 분석 보고서, 학습 코드, 시각화 대시보드(Streamlit), 발표 자료
+## 01. 문제
 
----
+조작 리뷰는 자연스러운 문장으로 작성될 수 있습니다. 반면 여러 계정이 같은 상품 묶음에 짧은 기간 동안 리뷰를 남기는 행동은 관계망에 흔적을 남깁니다. 이 프로젝트는 개별 문장 분류에 공동 리뷰 관계와 시간 패턴을 결합합니다.
 
-## 📂 디렉터리 구조 (Directory Structure)
+데이터는 YelpZip의 리뷰 608,458건, 사용자 260,239명, 상품 5,044개입니다. 데이터의 라벨은 Yelp 추천 여부에 기반한 대리 지표이며, 실제 부정행위를 확정한 법적·수동 판정과는 다릅니다.
 
-본 프로젝트는 재현성과 팀 협업(Git 충돌 방지)을 최우선으로 설계되었습니다.
+## 02. 탐지 흐름
 
-```text
-26-1-itda-insight/
-│
-├── data/                        # 원본 및 가공 데이터 (Git 제외: 용량 제한)
-│                                # ※ README 아래의 데이터 다운로드 방법 참고
-├── outputs/                     # 모델 가중치, 지표, 시각화 그림 (Git 제외)
-│
-├── notebooks/
-│   ├── 00_data_pipeline.ipynb   # 공통 파이프라인 (전처리/샘플링/split/인덱싱)
-│   │
-│   └── experiments/             # 팀원별 개별 실험용 노트북 (충돌 방지)
-│       
-├── src/                         # 공통 파이썬 모듈 (노트북에서 import하여 사용)
-│   ├── graph_builder.py         # edge 생성 함수들
-│   ├── models.py                # GCN, GraphSAGE, GAT 클래스 정의
-│   ├── train.py                 # 학습 루프 로직
-│   └── evaluate.py              # PR-AUC, Macro F1 계산 함수
-│
-└── docs/                        # 프로젝트 관련 문서 모음
-    ├── workflow.md              # 노트북(ipynb) 셀 → 파이썬 모듈(.py) 변환 가이드
-    ├── module_plan.md           # 코드 모듈화 설계도 및 매핑 규칙
-    ├── implementation_logs/     # 진행 상황 및 PR 로그 기록
-    └── guidelines/              # 원본 대회 가이드라인 및 참고 문서
+![GRAPE의 후보 추출·그래프 모델·설명과 검토 흐름](docs/images/grape-architecture.svg)
+
+### 후보 추출과 관계 설계
+
+사용자–상품 이분 그래프에서 공통 리뷰어가 있는 상품군을 찾고, 30일 이내 여러 상품에 리뷰를 남긴 패턴을 모았습니다. 라벨로 캠페인 후보를 고르지 않도록 구성하고, 구분하기 어려운 정상 리뷰도 포함했습니다.
+
+| 관계 | 연결 방식 | 선택 |
+|---|---|---|
+| R-U-R | 같은 사용자가 작성한 리뷰끼리 연결 | 기본 관계 · 50,602개 엣지 |
+| PACR | 5개 이상 상품을 함께 리뷰한 서로 다른 사용자의 리뷰 연결 | 조직적 행동을 보완 · 2,580개 엣지 |
+| 상품·시기·별점 관계 | 같은 상품, 같은 달 또는 별점으로 연결 | 성능·메모리 비용을 비교한 뒤 제외 |
+| TextSim·Burst·Deviation | 문장 유사도, 집중 작성, 별점 편차 연결 | 엣지가 늘어도 성능이 좋아지지 않아 최종 구성에서 제외 |
+
+### 모델과 설명
+
+![GRAPE의 특징·관계 입력, GraphSAGE 계층과 설명 모듈](docs/images/grape-model.svg)
+
+리뷰별 입력은 텍스트 임베딩 3,072차원, 메타 정보 6차원, 집계 정보 7차원입니다. 집계 통계는 학습 집합을 기준으로 계산하고, 사용자·상품 ID 자체를 암기하는 입력은 제외했습니다.
+
+최종 모델은 3층 GraphSAGE, 은닉 차원 128, dropout 0.5입니다. 학습률 0.005로 200 epoch 학습하며, 분류 임계값 0.71은 검증 집합의 Macro F1을 기준으로 선택했습니다.
+
+GNNExplainer는 의심 확률 상위 50개 리뷰의 기여 엣지를 추출합니다. 대시보드는 이를 원문·주변 네트워크와 함께 보여주어 검토를 돕습니다. 모델의 출력은 자동 삭제·차단의 확정 판정이 아닙니다.
+
+## 03. 실험 결과
+
+![관계 추가와 하이퍼파라미터 조정에 따른 PR-AUC 비교](docs/images/grape-results.svg)
+
+*동일 프로젝트 내 실험 비교입니다. 마지막 단계는 관계 구성뿐 아니라 하이퍼파라미터도 조정했으므로, 향상분 전체를 PACR의 효과로 해석하지 않습니다.*
+
+| 시험 집합 지표 | 결과 |
+|---|---:|
+| PR-AUC | 0.8539 |
+| Macro F1 | 0.8860 |
+| ROC-AUC | 0.9393 |
+| Precision / Recall | 0.8281 / 0.7935 |
+
+시험 집합 5,582건의 판정 분포는 다음과 같습니다.
+
+| 실제 라벨 \ 예측 | 정상 | 의심 |
+|---|---:|---:|
+| 정상 | 4,465 | 158 |
+| 의심 | 198 | 761 |
+
+핵심은 관계를 많이 추가하는 것보다 행동 가설에 맞는 연결을 선택하는 것이었습니다. 단순 텍스트 유사도나 밀집 연결은 오히려 잡음을 늘렸습니다.
+
+## 04. 운영 화면과 한계
+
+대시보드는 전체 현황, 리뷰 검토, 사용자 검토, 식당별 점검으로 구성됩니다. 의심 확률과 함께 기여 관계·원문·집중 작성 시점을 확인할 수 있습니다.
+
+- 현재 결과는 Yelp 음식점 리뷰의 표본 그래프에 대한 실험입니다. 다른 플랫폼이나 처음 보는 사용자에 대한 일반화는 별도 검증이 필요합니다.
+- 설명은 상위 후보를 대상으로 미리 계산합니다. 모든 리뷰의 실시간 설명 서비스를 구현한 범위는 아닙니다.
+- 추천 여부를 대리 라벨로 사용하므로, 운영 조치에는 사람의 확인이 필요합니다.
+
+## 05. 실행
+
+```bash
+git clone --branch main https://github.com/912eun/26-1-itda-insight.git
+cd 26-1-itda-insight
+conda env create -f environment.yml
+conda activate gnn_abuse_env
+jupyter notebook notebooks/00_data_pipeline.ipynb
 ```
 
----
+원본 데이터와 임베딩 등 대용량 산출물은 별도로 준비해야 합니다. 공통 노트북에서 데이터 경로와 전처리 결과를 확인한 뒤, 임베딩 추출과 관계 비교 실험을 실행합니다.
 
-## 💾 데이터 다운로드 및 준비
+```bash
+# Gemini 인증 정보를 로컬 환경에 설정한 뒤 실행
+python src/extract_gemini_embeddings.py
 
-본 레포지토리는 용량 문제로 원본 데이터를 포함하고 있지 않습니다. 아래 방법에 따라 데이터를 준비해 주세요.
+# data/subgraph_coreview.csv, data/gemini_emb_coreview.npy 필요
+python src/run_d_experiments.py
+python src/run_tuning.py
+```
 
-1. 대회 또는 Kaggle에서 제공하는 `yelpzip.csv` 원본 파일을 다운로드합니다.
-2. 프로젝트 루트의 `data/` 폴더 안에 다운로드한 파일을 위치시킵니다.
-3. `notebooks/00_data_pipeline.ipynb`를 실행하면 자동으로 `data/` 폴더 내에 전처리 및 분할된 데이터가 생성됩니다.
+실험별 입력·출력은 [실험 계획](docs/experiments_plan.md)과 [설명·시각화 작업 흐름](gnn_explain/track_B_workflow_v2.md)을 따릅니다. 대시보드는 [배포 페이지](https://abusing-dashboard-oursight.streamlit.app/)에서 확인할 수 있습니다.
 
----
+## 06. 코드와 자료
 
-## 🛠 환경 설정 및 설치 (Installation)
-
-의존성 패키지와 파이썬 버전 관리를 위해 `conda` 환경 사용을 권장합니다. 
-지원되는 파이썬 버전은 **3.9 ~ 3.11** (추천: 3.10) 입니다.
-
-1. **저장소 클론**
-   ```bash
-   git clone <repository-url>
-   cd itda
-   ```
-
-2. **Conda 가상환경 생성 및 활성화**
-   ```bash
-   conda env create -f environment.yml
-   conda activate gnn_abuse_env
-   ```
-
-3. **환경 변수 설정**
-   `.env.example` 파일을 복사하여 `.env`를 생성하고 필요한 키를 입력합니다.
-   ```bash
-   cp .env.example .env
-   ```
-
----
-
-## 🚀 파이프라인 실행 흐름 (Workflow)
-
-본 프로젝트는 예선 통과를 위한 **빠른 실험(Agile) 워크플로우**를 따릅니다.
-노트북에서 코드를 `.py`로 이관하는 상세 과정은 [`docs/workflow.md`](docs/workflow.md)를 참고하세요.
-
-### Stage 1: 공통 데이터 파이프라인 구축 (`notebooks/00_data_pipeline.ipynb`)
-- 원본 데이터 로드, 결측치 처리, Label 변환
-- 밀도 중심 서브그래프 샘플링 및 Train/Test 분할
-- 파이프라인 실행 완료 시 `data/` 폴더에 최종 산출물 고정 (이후 변경 금지)
-
-### Stage 2: 개별 모델링 실험 (`notebooks/experiments/`)
-- 팀원별로 할당된 각자의 노트북 안에서 자유롭게 실험 진행
-- `src/graph_builder.py`에 공통 엣지 생성 로직을 추가하며 실험
-- GCN, GraphSAGE, GAT 등 다양한 구조와 파라미터 튜닝 시도
-
-### Stage 3: 코드 모듈화 및 본선 준비 (`src/` 이관)
-- 실험을 통해 검증된 최고 성능의 로직들을 `src/` 폴더 안의 파이썬 파일들(`models.py`, `train.py`, `evaluate.py` 등)로 정리
-- `docs/module_plan.md`의 설계도에 맞춰 코드를 옮기고 재사용성 확보
-
----
-
-## 📝 진행 상황 및 이슈 트래킹
-
-프로젝트 전반의 초기 세팅 및 데이터 탐색 기록은 `docs/implementation_logs`에서 확인하실 수 있습니다.
+| 경로 | 내용 |
+|---|---|
+| `notebooks/00_data_pipeline.ipynb` | 공통 전처리·표본 추출·분할 |
+| `src/sample_subgraph.py` | 공동 리뷰 패턴 추출 |
+| `src/extract_gemini_embeddings.py` | 리뷰 임베딩 생성 |
+| `src/run_d_experiments.py`, `src/run_tuning.py` | 관계 비교·모델 조정 |
+| `notebooks/experiments/` | GAT·RGCN·GraphSAGE 및 특징 비교 |
+| `gnn_explain/` | 추론 결과·설명 엣지·네트워크·운영 검토 자료 생성 |
+| `docs/` | 설계, 실험 기록, 최종 발표·분석 자료 |

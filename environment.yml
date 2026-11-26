@@ -27,3 +27,9 @@ dependencies:
   - pyyaml
   - tqdm
   - python-dotenv
+  
+  # NLP & LLM
+  - pip:
+    - google-generativeai
+    - vaderSentiment
+    - transformers

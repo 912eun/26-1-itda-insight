@@ -1,0 +1,28 @@
+{
+    "exp_id": "BASE_RTR",
+    "exp_desc": "R-T-R only (같은 달)",
+    "pr_auc": 0.3859,
+    "roc_auc": 0.7502,
+    "macro_f1": 0.6296,
+    "precision": 0.3777,
+    "recall": 0.4056,
+    "opt_threshold": 0.66,
+    "best_epoch": 45,
+    "train_time_sec": 76.1,
+    "edge_count": 175456,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            3982,
+            641
+        ],
+        [
+            570,
+            389
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ]
+}

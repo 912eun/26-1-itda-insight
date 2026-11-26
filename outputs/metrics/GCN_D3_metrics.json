@@ -1,0 +1,28 @@
+{
+    "exp_id": "GCN_D3",
+    "exp_desc": "GCN | R-U-R + Deviation(top20%)",
+    "pr_auc": 0.7169,
+    "roc_auc": 0.8953,
+    "macro_f1": 0.8022,
+    "precision": 0.6791,
+    "recall": 0.6642,
+    "opt_threshold": 0.66,
+    "best_epoch": 130,
+    "train_time_sec": 64.9,
+    "edge_count": 703556,
+    "n_nodes": 27907,
+    "confusion_matrix": [
+        [
+            4322,
+            301
+        ],
+        [
+            322,
+            637
+        ]
+    ],
+    "class_weights": [
+        0.6037,
+        2.9116
+    ]
+}
