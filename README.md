@@ -4,9 +4,7 @@ Graph-based Review Abusing Pattern Extractor
 
 리뷰의 문장뿐 아니라 누가, 어떤 상품에, 언제 함께 리뷰를 남겼는지를 분석하는 그래프 신경망 프로젝트입니다. 의심 리뷰를 찾는 모델에서 나아가, 연결 관계와 판정 근거를 운영자가 확인할 수 있는 대시보드까지 구성했습니다.
 
-팀 Oursight · 경영데이터사이언스학회 INSIGHT 학술제 1등  
 안가은 · 김지윤 · 손영현 · 신영은  
-Python · PyTorch Geometric · GraphSAGE · GNNExplainer · Streamlit
 
 [대시보드](https://abusing-dashboard-oursight.streamlit.app/) · [분석·발표 자료](docs/최종%20발표/) · [실험 기록](docs/implementation_logs/)
 
